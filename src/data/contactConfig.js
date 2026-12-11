@@ -20,13 +20,20 @@ export const contactConfig = {
 
   // Confirmed general location (do not invent street address unless confirmed)
   location: {
-    cityCountryEn: 'Dubai, United Arab Emirates',
-    cityCountryAr: 'دبي، الإمارات العربية المتحدة',
+    addressEn: 'Al Qusais 3, Dubai, United Arab Emirates',
+    addressAr: 'القصيص 3، دبي، الإمارات العربية المتحدة',
+    cityCountryEn: 'Al Qusais 3, Dubai, United Arab Emirates',
+    cityCountryAr: 'القصيص 3، دبي، الإمارات العربية المتحدة',
     regionNoteEn: 'Available for regional & international productions',
     regionNoteAr: 'متاحون للإنتاجات الإقليمية والدولية',
-    mapsQuery: 'Dubai,+United+Arab+Emirates',
-    mapsDirectionsUrl: 'https://www.google.com/maps/search/?api=1&query=Dubai,+United+Arab+Emirates',
-    mapsEmbedUrl: 'https://www.google.com/maps?q=Dubai,+United+Arab+Emirates&output=embed',
+    mapsQuery: 'Al+Qusais+3,+Dubai,+United+Arab+Emirates',
+    mapsDirectionsUrl: 'https://www.google.com/maps/search/?api=1&query=Al+Qusais+3,+Dubai,+United+Arab+Emirates',
+    mapsEmbedUrl: 'https://www.google.com/maps?q=Al+Qusais+3,+Dubai,+United+Arab+Emirates&output=embed',
+  },
+
+  mediaPartner: {
+    name: 'KAY2 TV',
+    website: 'https://youtube.com/@KAY2TELEVISION',
   },
 
   // Official verified social profiles only (add confirmed URLs as they are provided)

@@ -13,24 +13,30 @@ export const translations = {
       close: "Close"
     },
     hero: {
-      tagline: "YSA / LIVE IN MOTION",
-      headlineLine1: "MEDIA",
-      headlineLine2: "EVENTS",
-      headlineLine3: "BROADCAST",
-      headlineLine4: "ENTERTAINMENT",
-      subheadline: "End-to-end media and event solutions that bring ideas, people and audiences together.",
-      ctaExplore: "EXPLORE OUR SERVICES",
+      tagline: "YSA / CREATE. CONNECT. INSPIRE.",
+      headlineLine1: "BRINGING",
+      headlineLine2: "YOUR BRAND",
+      headlineLine3: "TO LIFE.",
+      headlineLine4: "",
+      subheadline: "Dubai-based media and marketing experts bringing creativity, technology and storytelling together.",
+      ctaExplore: "DISCOVER YSA MEDIA",
       ctaShowreel: "WATCH SHOWREEL",
       scrollHint: "SCROLL TO DISCOVER",
       stageLabel: "STUDIO 01 / ON AIR FEED",
       sections: ["01", "02", "03", "04", "05"]
     },
     intro: {
+      sectionLabel: "01 // ABOUT US",
       titlePart1: "WE MAKE",
       titlePart2: "IDEAS",
       titlePart3: "LIVE.",
-      body: "YSA Media connects ideas, people, productions and audiences — delivering experiences that move seamlessly from concept to execution and beyond the screen.",
-      detailSub: "From state-of-the-art television broadcast facilities and bespoke arena event management to omni-channel media rollouts across the United Arab Emirates and international markets, we bring technical mastery and cinematic storytelling into one unified force.",
+      body: "YSA Media L.L.C is a dynamic media production and advertising company based in Dubai, United Arab Emirates, dedicated to helping businesses, organizations and individuals strengthen their brand presence through innovative media solutions.",
+      paragraphs: [
+        "Our core expertise includes professional video production, filming, television programme production, TV commercials, digital marketing, social media management and corporate brand promotions.",
+        "Through our collaboration with KAY2 TV, we provide businesses with opportunities to showcase their products, services and success stories through television and digital media platforms, connecting them with local, regional and international audiences.",
+        "Our approach combines creative storytelling, professional production and strategic marketing to deliver meaningful content and effective brand communication.",
+        "At YSA Media, we believe every brand has a story worth telling. Our commitment is to bring that story to life with creativity, professionalism and quality."
+      ],
       caption: "TECHNICAL DIRECTING / CONSOLE CONTROL",
       badge: "PRODUCTION MASTER SUITE"
     },
@@ -302,11 +308,17 @@ export const translations = {
       sections: ["01", "02", "03", "04", "05"]
     },
     intro: {
+      sectionLabel: "01 // من نحن",
       titlePart1: "نحن نجعل",
       titlePart2: "الأفكار",
       titlePart3: "تنبض بالحياة.",
-      body: "تربط واي إس إيه ميديا بين الأفكار والناس والإنتاج التلفزيوني والجماهير — لنقدم تجارب تنتقل بسلاسة من الرؤية إلى التنفيذ وتتجاوز الشاشات.",
-      detailSub: "من استوديوهات البث التلفزيوني المتطورة وإدارة الفعاليات الضخمة في أضخم الملاعب إلى الحملات الرقمية العابرة للحدود في الإمارات والمنطقة والعالم.",
+      body: "واي إس إيه ميديا ذ.م.م هي شركة ديناميكية لإنتاج المحتوى الإعلامي والإعلان مقرها دبي، الإمارات العربية المتحدة، متخصصة في مساعدة الشركات والمؤسسات والأفراد على تعزيز حضور علاماتهم التجارية عبر حلول إعلامية مبتكرة.",
+      paragraphs: [
+        "تشمل خبراتنا الأساسية إنتاج الفيديو الاحترافي، التصوير، إنتاج البرامج التلفزيونية، الإعلانات التلفزيونية، التسويق الرقمي، إدارة حسابات التواصل الاجتماعي والترويج للعلامات التجارية.",
+        "من خلال تعاوننا مع قناة KAY2 TV، نتيح للشركات فرصاً لعرض منتجاتها وخدماتها وقصص نجاحها عبر المنصات التلفزيونية والرقمية، وربطها بالجمهور المحلي والإقليمي والدولي.",
+        "يجمع نهجنا بين السرد القصصي الإبداعي والإنتاج الاحترافي والتسويق الاستراتيجي لتقديم محتوى هادف وتواصل فعّال للعلامات التجارية.",
+        "في واي إس إيه ميديا، نؤمن بأن لكل علامة تجارية قصة تستحق أن تُروى، والتزامنا هو إحياء تلك القصة بالإبداع والاحترافية والجودة."
+      ],
       caption: "الإخراج الفني والتحكم بالبث المباشر",
       badge: "غرفة التحكم والإنتاج الرئيسية"
     },

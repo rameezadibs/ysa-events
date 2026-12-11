@@ -31,7 +31,7 @@ export const aboutTranslations = {
           title: "CREATIVE THINKING",
           body: "We approach every production with fresh perspectives, purposeful storytelling, and a clear understanding of the audience.",
           caption: "FRAME 01 // CONCEPT & DIRECTION",
-          image: "/about/define-creative.jpg",
+          image: "/about/creative.png",
           alt: "Production team collaborating around planning notes and creative direction briefs"
         },
         {
@@ -39,7 +39,7 @@ export const aboutTranslations = {
           title: "TECHNICAL PRECISION",
           body: "Behind every seamless experience is thoughtful preparation, coordinated execution, and attention to detail.",
           caption: "FRAME 02 // CONSOLE & SIGNAL CALIBRATION",
-          image: "/about/define-precision.jpg",
+          image: "/about/technical.png",
           alt: "Close-up of a live audio and broadcast mixing console during technical calibration"
         },
         {
@@ -47,7 +47,7 @@ export const aboutTranslations = {
           title: "CONNECTED EXECUTION",
           body: "From event planning to broadcasting and digital reach, our capabilities work together to support the complete experience.",
           caption: "FRAME 03 // MASTER CONTROL & LIVE REACH",
-          image: "/about/define-execution.jpg",
+          image: "/about/connected.png",
           alt: "Television broadcast control room monitoring live multi-camera feeds"
         }
       ]
@@ -136,8 +136,129 @@ export const aboutTranslations = {
           frame: "04D",
           title: "CONNECT",
           body: "We extend the impact through media, broadcasting, and audience engagement.",
-          image: "/about/define-execution.jpg",
+          image: "/about/connected.png",
           alt: "Broadcast master control room connecting live programming to audiences"
+        }
+      ]
+    },
+    coreValues: {
+      eyebrow: "OUR PRINCIPLES",
+      headingLine1: "WHAT",
+      headingLine2: "DRIVES US.",
+      subtitle: "Six principles that shape how we think, create, collaborate, and deliver.",
+      commitmentLabel: "OUR COMMITMENT",
+      items: [
+        {
+          id: "creativity",
+          name: "Creativity",
+          watermark: "CREATIVITY",
+          commitment: "Bringing fresh ideas to every project.",
+          line1: "Bringing fresh ideas",
+          line2: "to every project."
+        },
+        {
+          id: "professionalism",
+          name: "Professionalism",
+          watermark: "PROFESSIONALISM",
+          commitment: "Maintaining high standards in every service.",
+          line1: "Maintaining high standards",
+          line2: "in every service."
+        },
+        {
+          id: "quality",
+          name: "Quality",
+          watermark: "QUALITY",
+          commitment: "Delivering exceptional media content.",
+          line1: "Delivering exceptional",
+          line2: "media content."
+        },
+        {
+          id: "innovation",
+          name: "Innovation",
+          watermark: "INNOVATION",
+          commitment: "Embracing modern technology and media trends.",
+          line1: "Embracing modern technology",
+          line2: "and media trends."
+        },
+        {
+          id: "integrity",
+          name: "Integrity",
+          watermark: "INTEGRITY",
+          commitment: "Building transparent and trusted relationships.",
+          line1: "Building transparent",
+          line2: "and trusted relationships."
+        },
+        {
+          id: "client-satisfaction",
+          name: "Client Satisfaction",
+          watermark: "SATISFACTION",
+          commitment: "Understanding and delivering on client objectives.",
+          line1: "Understanding and delivering",
+          line2: "on client objectives."
+        }
+      ]
+    },
+    whyChoose: {
+      eyebrow: "WHY YSA MEDIA",
+      headingLine1: "THE YSA",
+      headingLine2: "ADVANTAGE.",
+      subtitle: "Creative thinking, technical capability, and connected media solutions — brought together to support your vision.",
+      items: [
+        {
+          id: "professional-media-production",
+          title: "PROFESSIONAL MEDIA PRODUCTION",
+          statement: "Professional media production and filming.",
+          image: "/about/why-production.jpg",
+          alt: "Cinematographer operating a cinema camera on a studio dolly track surrounded by lighting crew and diffusion equipment"
+        },
+        {
+          id: "studio-on-location-recording",
+          title: "STUDIO & ON-LOCATION RECORDING",
+          statement: "Studio and on-location recording facilities.",
+          image: "/about/why-recording.jpg",
+          alt: "Sound mixer seated at a mobile production cart alongside a boom microphone operator on an acoustic studio soundstage"
+        },
+        {
+          id: "television-advertising",
+          title: "TELEVISION ADVERTISING",
+          statement: "Direct television advertising opportunities through KAY2 TV.",
+          image: "/about/why-television.jpg",
+          alt: "Commercial television production studio setup with overhead lighting diffusion and dolly-mounted cinema camera"
+        },
+        {
+          id: "customized-marketing",
+          title: "CUSTOMIZED MARKETING",
+          statement: "Customized marketing and advertising packages.",
+          image: "/about/why-marketing.jpg",
+          alt: "Creative marketing directors reviewing physical storyboard cards, campaign layouts, and production materials at a studio table"
+        },
+        {
+          id: "integrated-media-campaigns",
+          title: "INTEGRATED MEDIA CAMPAIGNS",
+          statement: "Integrated television and digital media campaigns.",
+          image: "/about/why-integrated.jpg",
+          alt: "Post-production editing suite coordinating broadcast timelines and multi-platform digital media deliverables"
+        },
+        {
+          id: "audience-reach",
+          title: "AUDIENCE REACH",
+          statement: "Regional and international audience reach.",
+          image: "/about/why-reach.jpg",
+          alt: "Broadcast master control monitoring wall tracking live television feeds across regional and international transmissions"
+        },
+        {
+          id: "dedicated-client-support",
+          title: "DEDICATED CLIENT SUPPORT",
+          statement: "Dedicated client support from concept to final delivery.",
+          image: "/about/why-support.jpg",
+          alt: "Producer and client reviewing a printed production schedule and digital roadmap together in a Dubai studio"
+        },
+        {
+          id: "creative-solutions",
+          title: "CREATIVE SOLUTIONS",
+          statement: "Creative solutions tailored to business objectives.",
+          image: "/about/why-creative.jpg",
+          alt: "Creative team collaborating around project boards and visual references in an editorial production workspace"
         }
       ]
     },
@@ -147,16 +268,16 @@ export const aboutTranslations = {
         index: "I",
         line1: "CREATE",
         line2: "WHAT'S NEXT.",
-        body: "To help shape compelling media and live experiences through creativity, collaboration, and purposeful innovation.",
-        note: "Proposed statement"
+        body: "To become a leading media production and marketing company in the UAE, recognized for creative excellence, innovative advertising solutions and connecting brands with global audiences.",
+        note: "YSA Media Vision"
       },
       mission: {
         label: "OUR MISSION",
         index: "II",
         line1: "MAKE EVERY",
         line2: "MOMENT COUNT.",
-        body: "To bring together planning, production, technical expertise, and communication to deliver experiences that connect with audiences.",
-        note: "Proposed statement"
+        body: "To empower businesses through high-quality video production, effective television advertising and result-oriented digital marketing solutions that enhance brand visibility, audience engagement and business growth.",
+        note: "YSA Media Mission"
       }
     },
     cta: {
@@ -167,7 +288,7 @@ export const aboutTranslations = {
       body: "Have an event, production, media project, or partnership in mind? Let's bring it to life.",
       button: "START A CONVERSATION",
       caption: "POST-PRODUCTION // QUIET ARENA FRAME",
-      image: "/about/cta-empty-arena.jpg",
+      image: "/about/CTA.png",
       alt: "Expansive arena stage illuminated after an event with crew clearing the floor"
     }
   },
@@ -203,7 +324,7 @@ export const aboutTranslations = {
           title: "التفكير الإبداعي",
           body: "نتعامل مع كل إنتاج برؤى متجددة وسرد قصصي هادف وفهم عميق للجمهور.",
           caption: "إطار 01 // المفهوم والإخراج",
-          image: "/about/define-creative.jpg",
+          image: "/about/creative.png",
           alt: "فريق الإنتاج يتعاون حول خطط العمل والتوجيه الإبداعي"
         },
         {
@@ -211,7 +332,7 @@ export const aboutTranslations = {
           title: "الدقة التقنية",
           body: "خلف كل تجربة سلسة تحضير مدروس وتنفيذ منسق واهتمام بأدق التفاصيل.",
           caption: "إطار 02 // معايرة الإشارة والتحكم",
-          image: "/about/define-precision.jpg",
+          image: "/about/technical.png",
           alt: "لقطة مقربة لوحدة التحكم الصوتية والمرئية أثناء المعايرة التقنية"
         },
         {
@@ -219,7 +340,7 @@ export const aboutTranslations = {
           title: "التنفيذ المترابط",
           body: "من تخطيط الفعاليات إلى البث والانتشار الرقمي، تعمل قدراتنا معاً لدعم التجربة كاملة.",
           caption: "إطار 03 // غرفة التحكم والانتشار المباشر",
-          image: "/about/define-execution.jpg",
+          image: "/about/connected.png",
           alt: "غرفة التحكم التلفزيوني تراقب البث المباشر متعدد الكاميرات"
         }
       ]
@@ -308,8 +429,129 @@ export const aboutTranslations = {
           frame: "04D",
           title: "التواصل",
           body: "نمدد الأثر عبر الإعلام والبث التلفزيوني وتفاعل الجمهور.",
-          image: "/about/define-execution.jpg",
+          image: "/about/connected.png",
           alt: "غرفة التحكم الرئيسية التي تصل البث المباشر بالجمهور"
+        }
+      ]
+    },
+    coreValues: {
+      eyebrow: "مبادئنا الأساسية",
+      headingLine1: "ما",
+      headingLine2: "يقودنا.",
+      subtitle: "ستة مبادئ تشكل طريقة تفكيرنا، إبداعنا، تعاوننا، وتنفيذنا.",
+      commitmentLabel: "التزامنا الراسخ",
+      items: [
+        {
+          id: "creativity",
+          name: "الإبداع",
+          watermark: "CREATIVITY",
+          commitment: "تقديم أفكار جديدة لكل مشروع.",
+          line1: "تقديم أفكار جديدة",
+          line2: "لكل مشروع."
+        },
+        {
+          id: "professionalism",
+          name: "الاحترافية",
+          watermark: "PROFESSIONALISM",
+          commitment: "الحفاظ على معايير عالية في كل خدمة.",
+          line1: "الحفاظ على معايير عالية",
+          line2: "في كل خدمة نقدمها."
+        },
+        {
+          id: "quality",
+          name: "الجودة",
+          watermark: "QUALITY",
+          commitment: "تقديم محتوى إعلامي استثنائي.",
+          line1: "تقديم محتوى إعلامي",
+          line2: "استثنائي ومتقن."
+        },
+        {
+          id: "innovation",
+          name: "الابتكار",
+          watermark: "INNOVATION",
+          commitment: "تبني التكنولوجيا الحديثة واتجاهات الإعلام المتطورة.",
+          line1: "تبني التكنولوجيا الحديثة",
+          line2: "واتجاهات الإعلام."
+        },
+        {
+          id: "integrity",
+          name: "النزاهة",
+          watermark: "INTEGRITY",
+          commitment: "بناء علاقات شفافة وموثوقة.",
+          line1: "بناء علاقات شفافة",
+          line2: "وقائمة على الثقة."
+        },
+        {
+          id: "client-satisfaction",
+          name: "رضا العملاء",
+          watermark: "SATISFACTION",
+          commitment: "فهم أهداف العملاء وتحقيقها بأعلى كفاءة.",
+          line1: "فهم أهداف العملاء",
+          line2: "وتحقيقها بدقة."
+        }
+      ]
+    },
+    whyChoose: {
+      eyebrow: "لماذا واي إس إيه ميديا",
+      headingLine1: "ميزة",
+      headingLine2: "YSA.",
+      subtitle: "تفكير إبداعي وقدرات تقنية وحلول إعلامية مترابطة — مجتمعة لدعم رؤيتك.",
+      items: [
+        {
+          id: "professional-media-production",
+          title: "إنتاج إعلامي احترافي",
+          statement: "إنتاج وتصوير إعلامي احترافي.",
+          image: "/about/why-production.jpg",
+          alt: "مدير تصوير يشغّل كاميرا سينمائية على مسار متحرك وسط تجهيزات الإضاءة والطاقم الفني"
+        },
+        {
+          id: "studio-on-location-recording",
+          title: "استوديو وتسجيل ميداني",
+          statement: "مرافق تسجيل في الاستوديو وفي مواقع التصوير.",
+          image: "/about/why-recording.jpg",
+          alt: "مهندس صوت ومشغل ميكروفون بوم يعملان في استوديو إنتاج مجهز"
+        },
+        {
+          id: "television-advertising",
+          title: "الإعلان التلفزيوني",
+          statement: "فرص إعلان تلفزيوني مباشر عبر قناة KAY2 TV.",
+          image: "/about/why-television.jpg",
+          alt: "بيئة تصوير إعلان تلفزيوني تجاري مع معدات الإضاءة والكاميرا السينمائية"
+        },
+        {
+          id: "customized-marketing",
+          title: "تسويق مخصص",
+          statement: "باقات تسويق وإعلان مصممة خصيصاً لاحتياجات العملاء.",
+          image: "/about/why-marketing.jpg",
+          alt: "مديرو تسويق إبداعي يراجعون لوحات القصص وتصاميم الحملات في الاستوديو"
+        },
+        {
+          id: "integrated-media-campaigns",
+          title: "حملات إعلامية متكاملة",
+          statement: "حملات إعلامية متكاملة بين التلفزيون والمنصات الرقمية.",
+          image: "/about/why-integrated.jpg",
+          alt: "جناح مونتاج لتنسيق محتوى البث التلفزيوني والحملات الرقمية المتكاملة"
+        },
+        {
+          id: "audience-reach",
+          title: "الوصول إلى الجمهور",
+          statement: "انتشار ووصول إقليمي ودولي للجمهور.",
+          image: "/about/why-reach.jpg",
+          alt: "غرفة تحكم رئيسية تتابع البث التلفزيوني والانتشار الإقليمي والدولي"
+        },
+        {
+          id: "dedicated-client-support",
+          title: "دعم مخصص للعملاء",
+          statement: "دعم مخصص للعملاء من مرحلة الفكرة حتى التسليم النهائي.",
+          image: "/about/why-support.jpg",
+          alt: "منتج إعلامي وعميل يراجعان جدول الإنتاج وخطة العمل في استوديو بدبي"
+        },
+        {
+          id: "creative-solutions",
+          title: "حلول إبداعية",
+          statement: "حلول إبداعية مصممة لتحقيق أهداف الأعمال.",
+          image: "/about/why-creative.jpg",
+          alt: "فريق إبداعي يتعاون حول مفاهيم الإنتاج والأفكار الاستراتيجية"
         }
       ]
     },
@@ -319,16 +561,16 @@ export const aboutTranslations = {
         index: "I",
         line1: "نصنع",
         line2: "الخطوة القادمة.",
-        body: "المساهمة في تشكيل تجارب إعلامية وحية مؤثرة من خلال الإبداع والتعاون والابتكار الهادف.",
-        note: "صياغة مقترحة"
+        body: "أن نكون شركة رائدة في إنتاج الوسائط والتسويق في دولة الإمارات العربية المتحدة، متميزة بالتميز الإبداعي وحلول الإعلان المبتكرة وربط العلامات التجارية بالجماهير العالمية.",
+        note: "رؤية واي إس إيه ميديا"
       },
       mission: {
         label: "رسالتنا",
         index: "II",
         line1: "نجعل كل",
         line2: "لحظة ذات قيمة.",
-        body: "الجمع بين التخطيط والإنتاج والخبرة التقنية والتواصل لتقديم تجارب تصل إلى الجماهير وتبقى في الذاكرة.",
-        note: "صياغة مقترحة"
+        body: "تمكين الشركات والمؤسسات من خلال إنتاج فيديو عالي الجودة، وإعلانات تلفزيونية فعالة، وحلول تسويق رقمي موجهة نحو النتائج تعزز حضور العلامة التجارية وتفاعل الجمهور ونمو الأعمال.",
+        note: "رسالة واي إس إيه ميديا"
       }
     },
     cta: {
@@ -339,7 +581,7 @@ export const aboutTranslations = {
       body: "هل لديك فعالية أو إنتاج أو مشروع إعلامي أو شراكة في ذهنك؟ دعنا نحوله إلى واقع.",
       button: "ابدأ المحادثة معنا",
       caption: "ما بعد العرض // ساحة هادئة بعد انتهاء الحدث",
-      image: "/about/cta-empty-arena.jpg",
+      image: "/about/CTA.png",
       alt: "ساحة عرض واسعة مضاءة بعد انتهاء الفعالية مع الطواقم الميدانية"
     }
   }

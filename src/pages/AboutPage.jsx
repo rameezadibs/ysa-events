@@ -7,7 +7,8 @@ import ContactModal from '../components/ContactModal';
 import AboutHero from '../components/about/AboutHero';
 import AboutIntro from '../components/about/AboutIntro';
 import AboutDefinesUs from '../components/about/AboutDefinesUs';
-import AboutCapabilities from '../components/about/AboutCapabilities';
+import CoreValues from '../components/about/CoreValues';
+import WhyChooseYSA from '../components/about/WhyChooseYSA';
 import AboutApproach from '../components/about/AboutApproach';
 import AboutVisionMissionCTA from '../components/about/AboutVisionMissionCTA';
 import { useLanguage } from '../context/LanguageContext';
@@ -50,10 +51,13 @@ export const AboutPage = () => {
         {/* Section 3: What Defines Us — "ONE CONNECTED CREATIVE FORCE" */}
         <AboutDefinesUs copy={a.defines} />
 
-        {/* Section 4: Capabilities — "THE FULL PICTURE" */}
-        <AboutCapabilities copy={a.capabilities} />
+        {/* Section 4: Our Core Values — "WHAT DRIVES US." */}
+        <CoreValues copy={a.coreValues} />
 
-        {/* Section 5: Our Approach — "A PRODUCTION STORY" (Philosophy section removed) */}
+        {/* Section 5: Why Choose YSA Media — "THE YSA ADVANTAGE." */}
+        <WhyChooseYSA copy={a.whyChoose} />
+
+        {/* Section 6: Our Approach — "A PRODUCTION STORY" */}
         <AboutApproach copy={a.approach} />
 
         {/* Sections 6 & 7: Vision & Mission (Diptych) + Final CTA */}

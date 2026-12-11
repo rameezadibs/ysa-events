@@ -1,15 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import { NavLink, useLocation } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, Radio, Menu, X, ArrowRight, Play, Phone, Mail } from 'lucide-react';
+import { Globe, Radio, Menu, X, ArrowRight, ChevronDown, Mail } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { SERVICE_NAV_ITEMS } from '../data/servicesData';
 import YsaLogo from './YsaLogo';
 
-export const Navbar = ({ onOpenLiveModal, onOpenContactModal }) => {
-  const { lang, toggleLanguage, t, isRTL } = useLanguage();
+export const Navbar = ({ onOpenLiveModal }) => {
+  const { lang, toggleLanguage, t } = useLanguage();
+  const isArabic = lang === 'ar';
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const dropdownContainerRef = useRef(null);
+  const servicesTriggerRef = useRef(null);
   const location = useLocation();
+
+  const isServiceRoute = location.pathname.startsWith('/services/');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -19,18 +27,69 @@ export const Navbar = ({ onOpenLiveModal, onOpenContactModal }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu on route change
+  // Close menus on route change
   useEffect(() => {
     setMobileMenuOpen(false);
+    setServicesOpen(false);
+    setMobileServicesOpen(false);
   }, [location.pathname]);
 
-  const navLinks = [
+  // Global Escape handler while dropdown is open
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setServicesOpen(false);
+        servicesTriggerRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [servicesOpen]);
+
+  const handleDropdownBlur = (e) => {
+    if (
+      dropdownContainerRef.current &&
+      !dropdownContainerRef.current.contains(e.relatedTarget)
+    ) {
+      setServicesOpen(false);
+    }
+  };
+
+  const beforeServices = [
     { name: t.nav.home, path: '/' },
     { name: t.nav.about, path: '/about' },
-    { name: t.nav.services, path: '/services' },
+  ];
+
+  const afterServices = [
     { name: t.nav.videos, path: '/videos' },
     { name: t.nav.contact, path: '/contact' },
   ];
+
+  const renderDesktopNavLink = (link) => (
+    <NavLink
+      key={link.path}
+      to={link.path}
+      className={({ isActive }) =>
+        `relative py-1.5 px-2 transition-colors duration-200 uppercase font-medium ${
+          isActive ? 'text-purewhite' : 'text-ivory/70 hover:text-purewhite'
+        }`
+      }
+    >
+      {({ isActive }) => (
+        <>
+          <span>{link.name}</span>
+          {isActive && (
+            <motion.div
+              layoutId="activeNavIndicator"
+              className="absolute bottom-0 left-0 right-0 h-[2px] bg-signature-red shadow-red-subtle"
+              transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+            />
+          )}
+        </>
+      )}
+    </NavLink>
+  );
 
   return (
     <>
@@ -47,42 +106,136 @@ export const Navbar = ({ onOpenLiveModal, onOpenContactModal }) => {
             <YsaLogo size="md" isDark={true} />
           </div>
 
-          {/* Center: Desktop Navigation with Thin Red Underline */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-8 rtl:space-x-reverse font-space text-sm tracking-wide">
-            {navLinks.map((link) => {
-              const isClickable = link.path === '/' || link.path === '/about' || link.path === '/contact';
-              return isClickable ? (
-                <NavLink
-                  key={link.path}
-                  to={link.path}
-                  className={({ isActive }) =>
-                    `relative py-1.5 px-2 transition-colors duration-200 uppercase font-medium ${
-                      isActive ? 'text-purewhite' : 'text-ivory/70 hover:text-purewhite'
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span>{link.name}</span>
-                      {isActive && (
-                        <motion.div
-                          layoutId="activeNavIndicator"
-                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-signature-red shadow-red-subtle"
-                          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                        />
-                      )}
-                    </>
-                  )}
-                </NavLink>
-              ) : (
-                <span
-                  key={link.path}
-                  className="relative py-1.5 px-2 text-ivory/40 uppercase font-medium cursor-default select-none transition-colors"
-                >
-                  {link.name}
-                </span>
-              );
-            })}
+          {/* Center: Desktop Navigation with Editorial Services Dropdown */}
+          <nav
+            aria-label="Main Navigation"
+            className="hidden md:flex items-center space-x-1 lg:space-x-8 rtl:space-x-reverse font-space text-sm tracking-wide"
+          >
+            {beforeServices.map(renderDesktopNavLink)}
+
+            {/* SERVICES Mega-Dropdown Trigger (Does NOT navigate on click) */}
+            <div
+              ref={dropdownContainerRef}
+              onMouseEnter={() => setServicesOpen(true)}
+              onMouseLeave={() => setServicesOpen(false)}
+              onBlur={handleDropdownBlur}
+              className="relative"
+            >
+              <button
+                ref={servicesTriggerRef}
+                type="button"
+                aria-expanded={servicesOpen}
+                aria-haspopup="menu"
+                aria-controls="desktop-services-dropdown"
+                onClick={() => setServicesOpen((prev) => !prev)}
+                className={`relative py-1.5 px-2 inline-flex items-center gap-1.5 transition-colors duration-200 uppercase font-medium focus:outline-none focus-visible:ring-1 focus-visible:ring-signature-red ${
+                  isServiceRoute || servicesOpen
+                    ? 'text-purewhite'
+                    : 'text-ivory/70 hover:text-purewhite'
+                }`}
+              >
+                <span>{t.nav.services}</span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
+                    servicesOpen ? 'rotate-180 text-signature-red' : 'text-ivory/60'
+                  }`}
+                />
+                {isServiceRoute && (
+                  <motion.div
+                    layoutId="activeNavIndicator"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-signature-red shadow-red-subtle"
+                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                  />
+                )}
+              </button>
+
+              {/* Editorial Mega-Dropdown Panel with seamless hover bridge */}
+              <AnimatePresence>
+                {servicesOpen && (
+                  <motion.div
+                    id="desktop-services-dropdown"
+                    role="menu"
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 8 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute left-1/2 -translate-x-1/2 top-full pt-4 z-50 w-[560px] lg:w-[640px]"
+                  >
+                    <div className="bg-[#111111]/95 backdrop-blur-xl border border-charcoal shadow-2xl p-6 lg:p-7">
+                      <div className="flex items-center justify-between border-b border-charcoal pb-3 mb-4">
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-signature-red" />
+                          <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-ivory/60">
+                            {isArabic ? 'التخصصات والخدمات' : 'CORE SERVICE DISCIPLINES'}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/40">
+                          01 — 06
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-x-7 gap-y-1.5">
+                        {SERVICE_NAV_ITEMS.map((item) => {
+                          const activeItem = location.pathname === item.path;
+                          return (
+                            <Link
+                              key={item.id}
+                              to={item.path}
+                              role="menuitem"
+                              onClick={() => setServicesOpen(false)}
+                              className="group relative py-3 px-2 flex flex-col justify-between transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-signature-red"
+                            >
+                              <div className="flex items-center justify-between gap-3">
+                                <div className="flex items-baseline gap-2.5 min-w-0">
+                                  <span className="font-mono text-[11px] font-bold text-signature-red shrink-0">
+                                    {item.num}
+                                  </span>
+                                  <span
+                                    className={`text-xs lg:text-[13px] font-medium leading-snug transition-colors duration-200 ${
+                                      isArabic ? 'font-arabic' : 'font-space'
+                                    } ${
+                                      activeItem
+                                        ? 'text-purewhite font-semibold'
+                                        : 'text-ivory/80 group-hover:text-purewhite'
+                                    }`}
+                                  >
+                                    {isArabic ? item.nameAr : item.nameEn}
+                                  </span>
+                                </div>
+
+                                <ArrowRight
+                                  aria-hidden="true"
+                                  className={`w-3.5 h-3.5 shrink-0 transition-all duration-200 rtl:rotate-180 ${
+                                    activeItem
+                                      ? 'text-signature-red translate-x-1 rtl:-translate-x-1'
+                                      : 'text-ivory/40 group-hover:text-signature-red group-hover:translate-x-1 rtl:group-hover:-translate-x-1'
+                                  }`}
+                                />
+                              </div>
+
+                              {/* Animated thin red line underneath on hover */}
+                              <div
+                                aria-hidden="true"
+                                className="mt-2.5 h-[1px] w-full bg-charcoal/80 relative overflow-hidden"
+                              >
+                                <span
+                                  className={`absolute inset-y-0 start-0 bg-signature-red transition-all duration-300 ease-out ${
+                                    activeItem ? 'w-full' : 'w-0 group-hover:w-full'
+                                  }`}
+                                />
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {afterServices.map(renderDesktopNavLink)}
           </nav>
 
           {/* Right: Language Selector & Outlined WATCH LIVE Button */}
@@ -162,35 +315,108 @@ export const Navbar = ({ onOpenLiveModal, onOpenContactModal }) => {
                 </button>
               </div>
 
-              <nav className="flex flex-col space-y-4">
-                {navLinks.map((link, idx) => {
-                  const isClickable = link.path === '/' || link.path === '/about' || link.path === '/contact';
-                  return isClickable ? (
-                    <NavLink
-                      key={link.path}
-                      to={link.path}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={({ isActive }) =>
-                        `flex items-center justify-between py-2.5 text-2xl font-space uppercase tracking-tight transition-colors ${
-                          isActive
-                            ? 'text-signature-red font-bold'
-                            : 'text-ivory hover:text-purewhite font-medium'
-                        }`
-                      }
-                    >
-                      <span>{link.name}</span>
-                      <span className="text-xs font-mono text-ivory/40">0{idx + 1}</span>
-                    </NavLink>
-                  ) : (
-                    <div
-                      key={link.path}
-                      className="flex items-center justify-between py-2.5 text-2xl font-space uppercase tracking-tight text-ivory/30 cursor-default select-none"
-                    >
-                      <span>{link.name}</span>
-                      <span className="text-xs font-mono text-ivory/20">0{idx + 1}</span>
-                    </div>
-                  );
-                })}
+              <nav className="flex flex-col space-y-3">
+                {beforeServices.map((link, idx) => (
+                  <NavLink
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between py-2 text-2xl font-space uppercase tracking-tight transition-colors ${
+                        isActive
+                          ? 'text-signature-red font-bold'
+                          : 'text-ivory hover:text-purewhite font-medium'
+                      }`
+                    }
+                  >
+                    <span>{link.name}</span>
+                    <span className="text-xs font-mono text-ivory/40">0{idx + 1}</span>
+                  </NavLink>
+                ))}
+
+                {/* Expandable SERVICES Accordion in Mobile Drawer */}
+                <div className="border-y border-charcoal/80 py-1">
+                  <button
+                    type="button"
+                    aria-expanded={mobileServicesOpen}
+                    aria-controls="mobile-services-accordion"
+                    onClick={() => setMobileServicesOpen((prev) => !prev)}
+                    className={`w-full flex items-center justify-between py-2.5 text-2xl font-space uppercase tracking-tight transition-colors ${
+                      isServiceRoute || mobileServicesOpen
+                        ? 'text-signature-red font-bold'
+                        : 'text-ivory hover:text-purewhite font-medium'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span>{t.nav.services}</span>
+                      <ChevronDown
+                        className={`w-5 h-5 transition-transform duration-300 ${
+                          mobileServicesOpen ? 'rotate-180 text-signature-red' : 'text-ivory/50'
+                        }`}
+                      />
+                    </span>
+                    <span className="text-xs font-mono text-ivory/40">03</span>
+                  </button>
+
+                  <AnimatePresence initial={false}>
+                    {mobileServicesOpen && (
+                      <motion.div
+                        id="mobile-services-accordion"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="ps-3 pb-3 pt-1 flex flex-col divide-y divide-charcoal/60 border-s border-signature-red/50 ms-1">
+                          {SERVICE_NAV_ITEMS.map((item) => {
+                            const isActive = location.pathname === item.path;
+                            return (
+                              <Link
+                                key={item.id}
+                                to={item.path}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className={`py-2.5 flex items-center justify-between gap-3 text-sm transition-colors ${
+                                  isArabic ? 'font-arabic' : 'font-space'
+                                } ${
+                                  isActive
+                                    ? 'text-purewhite font-semibold'
+                                    : 'text-ivory/80 hover:text-purewhite'
+                                }`}
+                              >
+                                <div className="flex items-baseline gap-2.5">
+                                  <span className="font-mono text-[11px] font-bold text-signature-red">
+                                    {item.num}
+                                  </span>
+                                  <span>{isArabic ? item.nameAr : item.nameEn}</span>
+                                </div>
+                                <ArrowRight className="w-3.5 h-3.5 text-signature-red/80 shrink-0 rtl:rotate-180" />
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+
+                {afterServices.map((link, idx) => (
+                  <NavLink
+                    key={link.path}
+                    to={link.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between py-2 text-2xl font-space uppercase tracking-tight transition-colors ${
+                        isActive
+                          ? 'text-signature-red font-bold'
+                          : 'text-ivory hover:text-purewhite font-medium'
+                      }`
+                    }
+                  >
+                    <span>{link.name}</span>
+                    <span className="text-xs font-mono text-ivory/40">0{idx + 4}</span>
+                  </NavLink>
+                ))}
               </nav>
 
               <div className="pt-6 border-t border-charcoal">

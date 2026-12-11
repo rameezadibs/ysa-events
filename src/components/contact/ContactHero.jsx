@@ -1,9 +1,10 @@
 import React from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Mail, MessageCircle } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Mail, MessageCircle, MapPin, Globe, Tv, FileText, Calendar, Compass } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { buildMailtoHref, buildWhatsAppHref } from '../../data/contactConfig';
 
-export const ContactHero = ({ copy, imageSrc }) => {
+export const ContactHero = ({ copy, imageSrc, onOpenModal }) => {
   const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
   const parallaxY = useTransform(scrollY, [0, 600], [0, reducedMotion ? 0 : 40]);
@@ -15,11 +16,15 @@ export const ContactHero = ({ copy, imageSrc }) => {
     }
   };
 
-  const whatsappHref = buildWhatsAppHref(copy.defaultWhatsappMessage);
-  const emailHref = buildMailtoHref(copy.defaultEmailSubject);
+  const quoteWhatsAppHref = buildWhatsAppHref(
+    "Hello YSA Media, I would like to request a quotation for my project."
+  );
+  const consultWhatsAppHref = buildWhatsAppHref(
+    "Hello YSA Media, I would like to book a consultation with your team."
+  );
 
   return (
-    <section className="relative min-h-[86vh] bg-obsidian text-purewhite pt-28 sm:pt-32 pb-12 overflow-hidden flex flex-col justify-between border-b border-charcoal">
+    <section className="relative min-h-[90vh] bg-obsidian text-purewhite pt-28 sm:pt-32 pb-12 overflow-hidden flex flex-col justify-between border-b border-charcoal">
       {/* Subtle Architectural Framing Lines */}
       <div className="absolute inset-0 pointer-events-none select-none">
         <div className="absolute top-0 bottom-0 left-6 sm:left-12 lg:left-24 w-[1px] bg-charcoal/35" />
@@ -44,9 +49,9 @@ export const ContactHero = ({ copy, imageSrc }) => {
           </div>
         </motion.div>
 
-        {/* Asymmetric Architectural Grid: Editorial Left + Unconventional Cropped Right Photograph */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center my-auto">
-          {/* Left Column: Headline, Supporting Statement & Direct-Contact Actions */}
+        {/* Asymmetric Architectural Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center my-auto">
+          {/* Left Column: Headline, Supporting Statement, Company Profile & Action Buttons */}
           <div className="lg:col-span-7 relative z-20">
             <h1 className="select-none">
               <span className="block overflow-hidden">
@@ -54,7 +59,7 @@ export const ContactHero = ({ copy, imageSrc }) => {
                   initial={reducedMotion ? false : { y: '100%', opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-                  className="block font-space font-extrabold text-5xl sm:text-7xl lg:text-8xl xl:text-[6.25rem] uppercase tracking-tight text-purewhite leading-[0.88]"
+                  className="block font-space font-extrabold text-4xl sm:text-6xl lg:text-7xl xl:text-8xl uppercase tracking-tight text-purewhite leading-[0.9]"
                 >
                   {copy.line1}
                 </motion.span>
@@ -65,7 +70,7 @@ export const ContactHero = ({ copy, imageSrc }) => {
                   initial={reducedMotion ? false : { y: '100%', opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.85, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  className="block font-cormorant italic font-semibold text-6xl sm:text-8xl lg:text-9xl xl:text-[8rem] tracking-tight leading-[0.88] text-signature-red pt-1"
+                  className="block font-cormorant italic font-semibold text-3xl sm:text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-[0.95] text-signature-red pt-1"
                 >
                   {copy.line2}
                 </motion.span>
@@ -76,36 +81,88 @@ export const ContactHero = ({ copy, imageSrc }) => {
               initial={reducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.2 }}
-              className="mt-7 sm:mt-8 font-inter text-base sm:text-lg text-ivory/80 max-w-xl leading-relaxed border-l-2 rtl:border-l-0 rtl:border-r-2 border-signature-red pl-4 rtl:pl-0 rtl:pr-4"
+              className="mt-6 sm:mt-7 font-inter text-base sm:text-lg text-ivory/85 max-w-xl leading-relaxed border-l-2 rtl:border-l-0 rtl:border-r-2 border-signature-red pl-4 rtl:pl-0 rtl:pr-4"
             >
               {copy.subtitle}
             </motion.p>
 
-            {/* Primary Direct-Contact Actions (No Form) */}
+            {/* Official Company Details Block */}
+            <motion.div
+              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.25 }}
+              className="mt-6 p-4 sm:p-5 bg-charcoal/60 border border-charcoal rounded-sm backdrop-blur-sm max-w-xl"
+            >
+              <div className="font-space text-sm sm:text-base font-bold text-purewhite uppercase tracking-wider mb-3 flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-signature-red" />
+                <span>{copy.companyName}</span>
+              </div>
+              <ul className="space-y-2 text-xs sm:text-sm font-inter text-ivory/80 divide-y divide-charcoal/60">
+                <li className="pt-2 flex items-start gap-2.5">
+                  <MapPin className="w-4 h-4 text-signature-red shrink-0 mt-0.5" />
+                  <span>
+                    <strong className="text-purewhite font-medium">Location:</strong> {copy.location}
+                  </span>
+                </li>
+                <li className="pt-2 flex items-center gap-2.5">
+                  <Globe className="w-4 h-4 text-signature-red shrink-0" />
+                  <span>
+                    <strong className="text-purewhite font-medium">Website:</strong>{' '}
+                    <a
+                      href="https://www.ysamedia.ae"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-ivory hover:text-signature-red underline underline-offset-4 transition-colors"
+                    >
+                      {copy.website}
+                    </a>
+                  </span>
+                </li>
+                <li className="pt-2 flex items-center gap-2.5">
+                  <Tv className="w-4 h-4 text-signature-red shrink-0" />
+                  <span>
+                    <strong className="text-purewhite font-medium">Media Partner:</strong>{' '}
+                    <span className="text-purewhite font-semibold">{copy.mediaPartner}</span>
+                  </span>
+                </li>
+              </ul>
+            </motion.div>
+
+            {/* Suggested Website Action Buttons */}
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4"
+              className="mt-7 flex flex-wrap items-center gap-3"
             >
               <a
-                href={whatsappHref}
+                href={quoteWhatsAppHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center space-x-3 rtl:space-x-reverse px-7 py-4 bg-signature-red hover:bg-purewhite text-purewhite hover:text-obsidian font-space text-xs font-bold uppercase tracking-[0.18em] rounded-sm transition-colors duration-300"
+                className="group inline-flex items-center justify-center space-x-2.5 rtl:space-x-reverse px-5 sm:px-6 py-3.5 bg-signature-red hover:bg-purewhite text-purewhite hover:text-obsidian font-space text-xs font-bold uppercase tracking-[0.16em] rounded-sm transition-colors duration-300 shadow-md"
               >
-                <MessageCircle className="w-4 h-4 flex-shrink-0" />
-                <span>{copy.whatsappCta}</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <FileText className="w-4 h-4 flex-shrink-0" />
+                <span>{copy.buttons?.quote || 'Request a Quotation'}</span>
+                <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
               <a
-                href={emailHref}
-                className="group inline-flex items-center justify-center space-x-3 rtl:space-x-reverse px-7 py-4 border border-ivory/30 hover:border-signature-red text-purewhite hover:text-signature-red font-space text-xs font-bold uppercase tracking-[0.18em] rounded-sm transition-colors duration-300"
+                href={consultWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center justify-center space-x-2.5 rtl:space-x-reverse px-5 sm:px-6 py-3.5 bg-charcoal hover:bg-purewhite text-purewhite hover:text-obsidian border border-charcoal-light hover:border-purewhite font-space text-xs font-bold uppercase tracking-[0.16em] rounded-sm transition-colors duration-300"
               >
-                <Mail className="w-4 h-4 flex-shrink-0" />
-                <span>{copy.emailCta}</span>
+                <Calendar className="w-4 h-4 flex-shrink-0 text-signature-red group-hover:text-obsidian transition-colors" />
+                <span>{copy.buttons?.consultation || 'Book a Consultation'}</span>
               </a>
+
+              <Link
+                to="/services"
+                className="group inline-flex items-center justify-center space-x-2.5 rtl:space-x-reverse px-5 sm:px-6 py-3.5 border border-ivory/30 hover:border-signature-red text-purewhite hover:text-signature-red font-space text-xs font-bold uppercase tracking-[0.16em] rounded-sm transition-colors duration-300"
+              >
+                <Compass className="w-4 h-4 flex-shrink-0" />
+                <span>{copy.buttons?.services || 'Explore Our Services'}</span>
+              </Link>
             </motion.div>
           </div>
 

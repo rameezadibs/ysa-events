@@ -1,0 +1,57 @@
+.kay2-partnership { --kay2-red: #d71920; background: #171717; color: #f4f0ea; font-family: 'Space Grotesk', sans-serif; }
+.kay2-intro { display: grid; grid-template-columns: 45% 55%; background: #f4f0ea; color: #080808; padding: clamp(24px, 2.2vw, 40px) 3.5%; }
+.kay2-editorial { min-width: 0; padding-right: 3.5vw; }
+.kay2-eyebrow { border-left: 5px solid var(--kay2-red); padding-left: 16px; color: #b20c15; font-size: clamp(12px, 1.5vw, 24px); font-weight: 700; letter-spacing: .08em; line-height: 1.35; margin-bottom: 18px; }
+.kay2-editorial h2 { margin: 0; letter-spacing: -.065em; line-height: .95; }
+.kay2-editorial h2 span { display: block; font-size: clamp(38px, 5.8vw, 112px); font-weight: 700; white-space: nowrap; }
+.kay2-editorial h2 em { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(72px, 8.2vw, 158px); letter-spacing: -.055em; line-height: .85; color: var(--kay2-red); }
+.kay2-copy { align-self: center; border-left: 1px solid #c5bdb2; padding-left: 3vw; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.5; }
+.kay2-copy h3 { font-size: inherit; font-weight: 700; margin-bottom: 10px; }
+.kay2-copy p + p { margin-top: 14px; }
+.kay2-showcase { display: grid; grid-template-columns: 35.5% 64.5%; }
+.kay2-selector { padding: 2.2vw 1.7vw 3vw 2.4vw; }
+.kay2-selector button { position: relative; display: block; width: 100%; text-align: left; padding: 2.2vw 0 2.2vw 1.3vw; font-size: clamp(20px, 2.15vw, 38px); line-height: 1.2; font-weight: 400; color: #f4f0ea; min-height: 80px; transition: color .2s; }
+.kay2-selector button + button { border-top: 1px solid #8e8982; }
+.kay2-selector button[aria-selected='true'] { font-weight: 700; }
+.kay2-selector button:hover { color: #fff; }
+.kay2-active-line { position: absolute; width: 5px; left: -5px; top: 24%; bottom: 24%; background: var(--kay2-red); }
+.kay2-partnership :is(button, a, [role='tabpanel']):focus-visible { outline: 3px solid var(--kay2-red); outline-offset: -3px; }
+.kay2-feature { position: relative; min-width: 0; aspect-ratio: 2.05; }
+.kay2-panel, .kay2-photo { position: absolute; inset: 0; }
+.kay2-photo { overflow: hidden; }
+.kay2-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; }
+.kay2-image-note { position: absolute; top: 12px; right: 12px; background: rgb(23 23 23 / 80%); padding: 4px 8px; color: #fff; font: 10px/1.4 'Inter', sans-serif; }
+.kay2-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 65px 3.5% 3%; background: linear-gradient(transparent, rgb(10 10 10 / 90%)); }
+.kay2-caption h3, .kay2-caption p { padding-left: 18px; border-left: 5px solid var(--kay2-red); }
+.kay2-caption h3 { font-size: clamp(22px, 2.25vw, 40px); line-height: 1.12; font-weight: 700; padding-bottom: 5px; }
+.kay2-caption p { font-size: clamp(14px, 1.3vw, 22px); line-height: 1.4; }
+.kay2-cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 17px 3.5%; background: var(--kay2-red); }
+.kay2-cta p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(28px, 3.4vw, 62px); font-style: italic; font-weight: 600; line-height: 1.1; }
+.kay2-cta a { background: #f4f0ea; color: #080808; font-size: clamp(13px, 1.4vw, 24px); font-weight: 700; padding: 13px 25px; text-align: center; flex-shrink: 0; transition: background .2s; }
+.kay2-cta a:hover { background: #fff; }
+.kay2-cta a:focus-visible { outline-color: #080808; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .kay2-intro { grid-template-columns: 1fr; padding: 28px 22px; gap: 25px; }
+  .kay2-editorial { padding: 0; }
+  .kay2-eyebrow { font-size: clamp(10px, 3.1vw, 17px); padding-left: 11px; margin-bottom: 20px; }
+  .kay2-editorial h2 span { font-size: clamp(34px, 10vw, 76px); }
+  .kay2-editorial h2 em { font-size: clamp(70px, 18vw, 132px); }
+  .kay2-copy { border-left: 0; border-top: 1px solid #c5bdb2; padding: 20px 0 0; font-size: 16px; }
+  .kay2-showcase { grid-template-columns: 1fr; }
+  .kay2-selector { padding: 10px 22px; }
+  .kay2-selector button { min-height: 58px; font-size: 18px; padding: 17px 10px 17px 16px; }
+  .kay2-active-line { left: 0; width: 4px; }
+  .kay2-feature { aspect-ratio: auto; }
+  .kay2-panel { position: relative; }
+  .kay2-photo { position: relative; aspect-ratio: 16 / 9; }
+  .kay2-caption { position: relative; background: #171717; padding: 20px 22px 25px; }
+  .kay2-caption h3 { font-size: 23px; }
+  .kay2-caption p { font-size: 15px; }
+  .kay2-image-note { font-size: 9px; top: 8px; right: 8px; }
+  .kay2-cta { flex-direction: column; align-items: stretch; padding: 24px 22px; gap: 20px; }
+  .kay2-cta p { font-size: clamp(30px, 7vw, 48px); }
+  .kay2-cta a { font-size: 16px; padding: 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kay2-partnership *, .kay2-partnership *::before { transition: none !important; }
+}

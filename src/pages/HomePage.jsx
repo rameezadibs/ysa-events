@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
+import Kay2Partnership from '../components/Kay2Partnership';
 import EditorialIntro from '../components/EditorialIntro';
-import RadialServices from '../components/RadialServices';
-import FeaturedWorkCollage from '../components/FeaturedWorkCollage';
+import CoreExpertise from '../components/CoreExpertise';
 import LiveBroadcastSection from '../components/LiveBroadcastSection';
 import ProductionTimeline from '../components/ProductionTimeline';
 import FinalEditorialCTA from '../components/FinalEditorialCTA';
@@ -31,7 +31,7 @@ export const HomePage = () => {
   };
 
   const handleExploreServices = () => {
-    const el = document.getElementById('services-universe');
+    const el = document.getElementById('core-expertise-heading');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -52,19 +52,13 @@ export const HomePage = () => {
           onOpenShowreel={() => setShowreelOpen(true)}
           onExploreServices={handleExploreServices}
         />
+        <Kay2Partnership />
 
         {/* 5. INTRODUCTION — WE MAKE IDEAS LIVE (WARM IVORY) */}
         <EditorialIntro />
 
-        {/* 6. SERVICES — THE RADIAL MEDIA UNIVERSE (DEEP CHARCOAL) */}
-        <RadialServices
-          onSelectServiceInquiry={handleOpenContactWithService}
-        />
-
-        {/* 7. FEATURED WORK — CINEMATIC EDITORIAL COLLAGE (WARM IVORY) */}
-        <FeaturedWorkCollage
-          onOpenShowreel={() => setShowreelOpen(true)}
-        />
+        {/* 6. OUR CORE EXPERTISE (WARM IVORY EDITORIAL STRIPS) */}
+        <CoreExpertise />
 
         {/* 8. LIVE TELECAST & LATEST VIDEOS (DEEP BLACK + KAY2 TV YOUTUBE) */}
         <LiveBroadcastSection

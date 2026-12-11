@@ -1,4 +1,4 @@
-﻿import React, { useRef } from 'react';
+import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useLanguage } from '../../context/LanguageContext';
 import './AboutHero.css';
@@ -43,7 +43,7 @@ export const AboutHero = () => {
   return (
     <section ref={heroRef} className="about-cinema" aria-labelledby="about-cinema-title">
       <motion.div className="about-cinema__photo" initial={reducedMotion ? false : { clipPath: 'polygon(45% 0, 100% 0, 100% 100%, 18% 100%)', opacity: 0 }} animate={{ clipPath: 'polygon(28% 0, 100% 0, 100% 100%, 0% 100%)', opacity: 1 }} transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}>
-        <motion.img style={{ y: parallaxY }} src="/about/hero-arena.webp" width="1536" height="1024" alt={copy.alt} fetchPriority="high" loading="eager" />
+        <motion.img style={{ y: parallaxY }} src="/about/hero.png" width="1536" height="1024" alt={copy.alt} fetchPriority="high" loading="eager" />
       </motion.div>
       <div className="about-cinema__content">
         <motion.div {...reveal(0.1, 0)} className="about-cinema__eyebrow"><i aria-hidden="true" /><span>{copy.eyebrow}</span><b aria-hidden="true" /></motion.div>

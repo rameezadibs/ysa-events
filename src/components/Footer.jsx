@@ -57,25 +57,16 @@ export const Footer = () => {
               {t.footer.navTitle}
             </span>
             <ul className="grid grid-cols-2 gap-2 text-xs font-space uppercase">
-              {navLinks.map((link) => {
-                const isClickable = link.path === '/' || link.path === '/about' || link.path === '/contact';
-                return (
-                  <li key={link.path}>
-                    {isClickable ? (
-                      <Link
-                        to={link.path}
-                        className="text-ivory/70 hover:text-purewhite hover:underline decoration-signature-red underline-offset-4 transition-colors"
-                      >
-                        {link.name}
-                      </Link>
-                    ) : (
-                      <span className="text-ivory/40 cursor-default select-none">
-                        {link.name}
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
+              {navLinks.map((link) => (
+                <li key={link.path}>
+                  <Link
+                    to={link.path}
+                    className="text-ivory/70 hover:text-purewhite hover:underline decoration-signature-red underline-offset-4 transition-colors"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 

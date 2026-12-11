@@ -16,9 +16,9 @@ export const HeroSection = ({ onOpenShowreel, onExploreServices }) => {
   const { t, isRTL } = useLanguage();
   const reducedMotion = useReducedMotion();
   const reveal = (delay = 0) => ({ initial: reducedMotion ? false : { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { duration: .8, delay, ease: [.16, 1, .3, 1] } });
-  const lines = [t.hero.headlineLine1, t.hero.headlineLine2, t.hero.headlineLine3, t.hero.headlineLine4];
+  const lines = [t.hero.headlineLine1, t.hero.headlineLine2, t.hero.headlineLine3, t.hero.headlineLine4].filter(Boolean);
   return <section className="cinema-hero" aria-labelledby="cinema-hero-title">
-    <img className="cinema-hero__scene" src="/images/ysa-cinematic-background.jpg" alt="" width="1672" height="941" fetchPriority="high" decoding="async" />
+    <img className="cinema-hero__scene" src="/images/ysa-cinematic-background.jpg" alt="Cinematic television production stage and broadcasting arena in Dubai" width="1672" height="941" fetchPriority="high" decoding="async" />
     <div className="cinema-hero__shade" aria-hidden="true" />
     <div className="cinema-hero__frame" aria-hidden="true"><i /><i /><i /><i /></div>
     <div className="cinema-hero__copy" dir={isRTL ? 'rtl' : 'ltr'}>

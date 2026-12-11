@@ -60,11 +60,11 @@ export const AboutIntro = ({ copy }) => {
           transition={{ duration: 0.85 }}
           className="py-6 sm:py-8"
         >
-          <div className="relative w-full h-36 sm:h-48 md:h-56 overflow-hidden bg-charcoal-dark">
+          <div className="relative w-full h-56 sm:h-72 md:h-96 lg:h-[440px] overflow-hidden bg-charcoal-dark">
             <img
-              src="/about/intro-strip.jpg"
+              src="/about/whatyousee.png"
               alt={copy.stripAlt}
-              className="w-full h-full object-cover object-center filter grayscale-[25%] contrast-[1.06]"
+              className="w-full h-full object-cover object-[center_25%] filter grayscale-[25%] contrast-[1.06]"
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-obsidian/55 via-transparent to-obsidian/35 pointer-events-none" />

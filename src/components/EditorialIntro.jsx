@@ -35,7 +35,7 @@ export const EditorialIntro = () => {
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
             >
               <span className="text-xs font-space font-bold uppercase tracking-[0.3em] text-signature-red block mb-4">
-                01 // MANIFESTO
+                {t.intro.sectionLabel || '01 // ABOUT US'}
               </span>
 
               <h2 className="font-cormorant text-6xl sm:text-7xl md:text-8xl xl:text-8xl font-bold uppercase tracking-tight leading-[0.88] text-obsidian">
@@ -73,13 +73,15 @@ export const EditorialIntro = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="space-y-6"
             >
-              <p className="font-cormorant text-2xl sm:text-3xl md:text-3xl lg:text-[32px] text-obsidian font-medium leading-snug">
-                "{t.intro.body}"
+              <p className="font-cormorant text-2xl sm:text-3xl md:text-3xl lg:text-[30px] text-obsidian font-medium leading-snug">
+                {t.intro.body}
               </p>
 
-              <p className="font-inter text-sm sm:text-base text-obsidian/75 leading-relaxed font-normal">
-                {t.intro.detailSub}
-              </p>
+              <div className="space-y-3 font-inter text-sm sm:text-base text-obsidian/75 leading-relaxed font-normal">
+                {(t.intro.paragraphs || [t.intro.detailSub]).filter(Boolean).map((para, idx) => (
+                  <p key={idx}>{para}</p>
+                ))}
+              </div>
 
               {/* Diagonal Photographic Crop Showing Professional Production Mixing Console */}
               <div className="pt-4 relative">
@@ -92,8 +94,8 @@ export const EditorialIntro = () => {
                   }}
                 >
                   <img
-                    src="/home/manifesto.png"
-                    alt="Professional video production mixing console and vision switcher"
+                    src="/home/about.png"
+                    alt="YSA Media production studio and creative team"
                     className="w-full h-full object-cover filter contrast-105 brightness-95"
                     loading="lazy"
                   />
