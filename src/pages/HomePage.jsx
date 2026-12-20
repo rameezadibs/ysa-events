@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
-import Kay2Partnership from '../components/Kay2Partnership';
 import EditorialIntro from '../components/EditorialIntro';
 import CoreExpertise from '../components/CoreExpertise';
 import LiveBroadcastSection from '../components/LiveBroadcastSection';
@@ -52,7 +51,6 @@ export const HomePage = () => {
           onOpenShowreel={() => setShowreelOpen(true)}
           onExploreServices={handleExploreServices}
         />
-        <Kay2Partnership />
 
         {/* 5. INTRODUCTION — WE MAKE IDEAS LIVE (WARM IVORY) */}
         <EditorialIntro />

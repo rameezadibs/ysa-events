@@ -45,9 +45,8 @@ export const BrandPromotionsPage = () => {
                   initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65 }}
-                  className={`block font-extrabold text-4xl sm:text-6xl xl:text-7xl text-purewhite ${
-                    isArabic ? 'font-arabic' : 'font-space'
-                  }`}
+                  className={`block font-extrabold text-4xl sm:text-6xl xl:text-7xl text-purewhite ${isArabic ? 'font-arabic' : 'font-space'
+                    }`}
                 >
                   {copy.headlineLine1}
                 </motion.span>
@@ -55,9 +54,8 @@ export const BrandPromotionsPage = () => {
                   initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65, delay: 0.08 }}
-                  className={`block font-extrabold text-4xl sm:text-6xl xl:text-7xl text-ivory/80 ${
-                    isArabic ? 'font-arabic' : 'font-space'
-                  }`}
+                  className={`block font-extrabold text-4xl sm:text-6xl xl:text-7xl text-ivory/80 ${isArabic ? 'font-arabic' : 'font-space'
+                    }`}
                 >
                   {copy.headlineLine2}
                 </motion.span>
@@ -65,9 +63,8 @@ export const BrandPromotionsPage = () => {
                   initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.75, delay: 0.16 }}
-                  className={`block italic font-semibold text-6xl sm:text-8xl xl:text-[6.25rem] text-signature-red pt-1 ${
-                    isArabic ? 'font-arabic-serif' : 'font-cormorant'
-                  }`}
+                  className={`block italic font-semibold text-6xl sm:text-8xl xl:text-[6.25rem] text-signature-red pt-1 ${isArabic ? 'font-arabic-serif' : 'font-cormorant'
+                    }`}
                 >
                   {copy.headlineLine3}
                 </motion.span>
@@ -95,9 +92,8 @@ export const BrandPromotionsPage = () => {
                 {copy.offeringsEyebrow}
               </span>
               <h2
-                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight text-obsidian ${
-                  isArabic ? 'font-arabic' : 'font-space'
-                }`}
+                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight text-obsidian ${isArabic ? 'font-arabic' : 'font-space'
+                  }`}
               >
                 {copy.offeringsTitle}
               </h2>
@@ -124,9 +120,8 @@ export const BrandPromotionsPage = () => {
                 </div>
                 <div className="lg:col-span-4">
                   <h3
-                    className={`text-2xl sm:text-3xl font-bold uppercase tracking-tight text-obsidian group-hover:text-signature-red transition-colors ${
-                      isArabic ? 'font-arabic' : 'font-space'
-                    }`}
+                    className={`text-2xl sm:text-3xl font-bold uppercase tracking-tight text-obsidian group-hover:text-signature-red transition-colors ${isArabic ? 'font-arabic' : 'font-space'
+                      }`}
                   >
                     {item.title}
                   </h3>
@@ -154,9 +149,8 @@ export const BrandPromotionsPage = () => {
                 </span>
               </div>
               <h2
-                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.95] text-purewhite ${
-                  isArabic ? 'font-arabic' : 'font-space'
-                }`}
+                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.95] text-purewhite ${isArabic ? 'font-arabic' : 'font-space'
+                  }`}
               >
                 {copy.spotlightTitle}
               </h2>
@@ -175,9 +169,8 @@ export const BrandPromotionsPage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.6, delay: i * 0.1 }}
-                className={`bg-charcoal-dark border border-charcoal overflow-hidden ${
-                  i === 0 ? 'md:col-span-7' : 'md:col-span-5 md:mt-10'
-                }`}
+                className={`bg-charcoal-dark border border-charcoal overflow-hidden ${i === 0 ? 'md:col-span-7' : 'md:col-span-5 md:mt-10'
+                  }`}
               >
                 <div className="aspect-[16/10] overflow-hidden">
                   <img

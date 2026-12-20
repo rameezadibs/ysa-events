@@ -17,7 +17,8 @@ export const Navbar = ({ onOpenLiveModal }) => {
   const servicesTriggerRef = useRef(null);
   const location = useLocation();
 
-  const isServiceRoute = location.pathname.startsWith('/services/');
+  const isServiceRoute =
+    location.pathname === '/services' || location.pathname.startsWith('/services/');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -71,8 +72,7 @@ export const Navbar = ({ onOpenLiveModal }) => {
       key={link.path}
       to={link.path}
       className={({ isActive }) =>
-        `relative py-1.5 px-2 transition-colors duration-200 uppercase font-medium ${
-          isActive ? 'text-purewhite' : 'text-ivory/70 hover:text-purewhite'
+        `relative py-1.5 px-2 transition-colors duration-200 uppercase font-medium ${isActive ? 'text-purewhite' : 'text-ivory/70 hover:text-purewhite'
         }`
       }
     >
@@ -94,11 +94,10 @@ export const Navbar = ({ onOpenLiveModal }) => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
             ? 'bg-obsidian/95 backdrop-blur-md border-b border-charcoal py-3 shadow-2xl'
             : 'bg-gradient-to-b from-obsidian/90 via-obsidian/60 to-transparent py-5'
-        }`}
+          }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Left: Original YSA MEDIA Logo */}
@@ -113,7 +112,7 @@ export const Navbar = ({ onOpenLiveModal }) => {
           >
             {beforeServices.map(renderDesktopNavLink)}
 
-            {/* SERVICES Mega-Dropdown Trigger (Does NOT navigate on click) */}
+            {/* SERVICES Mega-Dropdown Trigger (Navigates to /services on click, reveals dropdown on hover) */}
             <div
               ref={dropdownContainerRef}
               onMouseEnter={() => setServicesOpen(true)}
@@ -121,25 +120,23 @@ export const Navbar = ({ onOpenLiveModal }) => {
               onBlur={handleDropdownBlur}
               className="relative"
             >
-              <button
+              <Link
                 ref={servicesTriggerRef}
-                type="button"
+                to="/services"
                 aria-expanded={servicesOpen}
                 aria-haspopup="menu"
                 aria-controls="desktop-services-dropdown"
-                onClick={() => setServicesOpen((prev) => !prev)}
-                className={`relative py-1.5 px-2 inline-flex items-center gap-1.5 transition-colors duration-200 uppercase font-medium focus:outline-none focus-visible:ring-1 focus-visible:ring-signature-red ${
-                  isServiceRoute || servicesOpen
+                onClick={() => setServicesOpen(false)}
+                className={`relative py-1.5 px-2 inline-flex items-center gap-1.5 transition-colors duration-200 uppercase font-medium focus:outline-none focus-visible:ring-1 focus-visible:ring-signature-red ${isServiceRoute || servicesOpen
                     ? 'text-purewhite'
                     : 'text-ivory/70 hover:text-purewhite'
-                }`}
+                  }`}
               >
                 <span>{t.nav.services}</span>
                 <ChevronDown
                   aria-hidden="true"
-                  className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                    servicesOpen ? 'rotate-180 text-signature-red' : 'text-ivory/60'
-                  }`}
+                  className={`w-3.5 h-3.5 transition-transform duration-300 ${servicesOpen ? 'rotate-180 text-signature-red' : 'text-ivory/60'
+                    }`}
                 />
                 {isServiceRoute && (
                   <motion.div
@@ -148,7 +145,7 @@ export const Navbar = ({ onOpenLiveModal }) => {
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   />
                 )}
-              </button>
+              </Link>
 
               {/* Editorial Mega-Dropdown Panel with seamless hover bridge */}
               <AnimatePresence>
@@ -160,22 +157,10 @@ export const Navbar = ({ onOpenLiveModal }) => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute left-1/2 -translate-x-1/2 top-full pt-4 z-50 w-[560px] lg:w-[640px]"
+                    className="absolute left-0 top-full pt-3 z-50 w-80"
                   >
-                    <div className="bg-[#111111]/95 backdrop-blur-xl border border-charcoal shadow-2xl p-6 lg:p-7">
-                      <div className="flex items-center justify-between border-b border-charcoal pb-3 mb-4">
-                        <div className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-signature-red" />
-                          <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-ivory/60">
-                            {isArabic ? 'التخصصات والخدمات' : 'CORE SERVICE DISCIPLINES'}
-                          </span>
-                        </div>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/40">
-                          01 — 06
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-x-7 gap-y-1.5">
+                    <div className="bg-ivory text-obsidian border border-obsidian/15 shadow-2xl p-2">
+                      <div className="grid grid-cols-1 divide-y divide-obsidian/15">
                         {SERVICE_NAV_ITEMS.map((item) => {
                           const activeItem = location.pathname === item.path;
                           return (
@@ -184,51 +169,44 @@ export const Navbar = ({ onOpenLiveModal }) => {
                               to={item.path}
                               role="menuitem"
                               onClick={() => setServicesOpen(false)}
-                              className="group relative py-3 px-2 flex flex-col justify-between transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-signature-red"
+                              className={`group relative px-4 py-2 flex flex-col justify-between gap-3 transition-colors duration-200 focus:outline-none focus-visible:ring-1 focus-visible:ring-signature-red ${
+                                activeItem ? 'bg-obsidian/[0.04]' : 'hover:bg-obsidian/[0.03]'
+                              }`}
                             >
-                              <div className="flex items-center justify-between gap-3">
-                                <div className="flex items-baseline gap-2.5 min-w-0">
-                                  <span className="font-mono text-[11px] font-bold text-signature-red shrink-0">
-                                    {item.num}
-                                  </span>
-                                  <span
-                                    className={`text-xs lg:text-[13px] font-medium leading-snug transition-colors duration-200 ${
-                                      isArabic ? 'font-arabic' : 'font-space'
-                                    } ${
-                                      activeItem
-                                        ? 'text-purewhite font-semibold'
-                                        : 'text-ivory/80 group-hover:text-purewhite'
-                                    }`}
-                                  >
-                                    {isArabic ? item.nameAr : item.nameEn}
-                                  </span>
-                                </div>
-
+                              <div className="flex items-center justify-between">
+                                <span className="font-mono text-[11px] font-bold text-signature-red">
+                                  {item.num}
+                                </span>
                                 <ArrowRight
                                   aria-hidden="true"
-                                  className={`w-3.5 h-3.5 shrink-0 transition-all duration-200 rtl:rotate-180 ${
+                                  className={`w-3.5 h-3.5 transition-all duration-200 ${
                                     activeItem
-                                      ? 'text-signature-red translate-x-1 rtl:-translate-x-1'
-                                      : 'text-ivory/40 group-hover:text-signature-red group-hover:translate-x-1 rtl:group-hover:-translate-x-1'
+                                      ? 'text-signature-red translate-x-0.5'
+                                      : 'text-obsidian/35 group-hover:text-signature-red group-hover:translate-x-0.5'
                                   }`}
                                 />
                               </div>
 
-                              {/* Animated thin red line underneath on hover */}
-                              <div
-                                aria-hidden="true"
-                                className="mt-2.5 h-[1px] w-full bg-charcoal/80 relative overflow-hidden"
+                              <span
+                                className={`font-space text-xs font-bold uppercase tracking-tight leading-snug transition-colors ${
+                                  activeItem
+                                    ? 'text-signature-red'
+                                    : 'text-obsidian group-hover:text-signature-red'
+                                }`}
                               >
-                                <span
-                                  className={`absolute inset-y-0 start-0 bg-signature-red transition-all duration-300 ease-out ${
-                                    activeItem ? 'w-full' : 'w-0 group-hover:w-full'
-                                  }`}
-                                />
-                              </div>
+                                {item.nameEn}
+                              </span>
+
+                              <span
+                                aria-hidden="true"
+                                className={`h-[2px] bg-signature-red transition-all duration-300 ${
+                                  activeItem ? 'w-full' : 'w-0 group-hover:w-full'
+                                }`}
+                              />
                             </Link>
                           );
                         })}
-                      </div>
+                        </div>
                     </div>
                   </motion.div>
                 )}
@@ -238,18 +216,8 @@ export const Navbar = ({ onOpenLiveModal }) => {
             {afterServices.map(renderDesktopNavLink)}
           </nav>
 
-          {/* Right: Language Selector & Outlined WATCH LIVE Button */}
+          {/* Right: Outlined WATCH LIVE Button */}
           <div className="hidden md:flex items-center space-x-4 lg:space-x-6 rtl:space-x-reverse">
-            {/* Language Switcher */}
-            <button
-              onClick={toggleLanguage}
-              className="flex items-center space-x-1.5 rtl:space-x-reverse text-xs uppercase tracking-wider text-ivory/80 hover:text-purewhite px-2.5 py-1.5 rounded border border-charcoal hover:border-ivory/30 transition-all font-space"
-              title="Switch language"
-            >
-              <Globe className="w-3.5 h-3.5 text-signature-red" />
-              <span>{t.nav.languageToggle}</span>
-            </button>
-
             {/* Outlined WATCH LIVE Button with Animated Broadcast Indicator */}
             <button
               onClick={onOpenLiveModal}
@@ -306,13 +274,6 @@ export const Navbar = ({ onOpenLiveModal }) => {
                 <span className="text-xs font-space uppercase tracking-widest text-signature-red">
                   YSA / Live In Motion
                 </span>
-                <button
-                  onClick={toggleLanguage}
-                  className="flex items-center space-x-1.5 text-xs text-ivory/80 uppercase font-space border border-charcoal px-3 py-1 rounded"
-                >
-                  <Globe className="w-3.5 h-3.5 text-signature-red" />
-                  <span>{t.nav.languageToggle}</span>
-                </button>
               </div>
 
               <nav className="flex flex-col space-y-3">
@@ -322,10 +283,9 @@ export const Navbar = ({ onOpenLiveModal }) => {
                     to={link.path}
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-2 text-2xl font-space uppercase tracking-tight transition-colors ${
-                        isActive
-                          ? 'text-signature-red font-bold'
-                          : 'text-ivory hover:text-purewhite font-medium'
+                      `flex items-center justify-between py-2 text-2xl font-space uppercase tracking-tight transition-colors ${isActive
+                        ? 'text-signature-red font-bold'
+                        : 'text-ivory hover:text-purewhite font-medium'
                       }`
                     }
                   >
@@ -341,18 +301,16 @@ export const Navbar = ({ onOpenLiveModal }) => {
                     aria-expanded={mobileServicesOpen}
                     aria-controls="mobile-services-accordion"
                     onClick={() => setMobileServicesOpen((prev) => !prev)}
-                    className={`w-full flex items-center justify-between py-2.5 text-2xl font-space uppercase tracking-tight transition-colors ${
-                      isServiceRoute || mobileServicesOpen
+                    className={`w-full flex items-center justify-between py-2.5 text-2xl font-space uppercase tracking-tight transition-colors ${isServiceRoute || mobileServicesOpen
                         ? 'text-signature-red font-bold'
                         : 'text-ivory hover:text-purewhite font-medium'
-                    }`}
+                      }`}
                   >
                     <span className="flex items-center gap-2">
                       <span>{t.nav.services}</span>
                       <ChevronDown
-                        className={`w-5 h-5 transition-transform duration-300 ${
-                          mobileServicesOpen ? 'rotate-180 text-signature-red' : 'text-ivory/50'
-                        }`}
+                        className={`w-5 h-5 transition-transform duration-300 ${mobileServicesOpen ? 'rotate-180 text-signature-red' : 'text-ivory/50'
+                          }`}
                       />
                     </span>
                     <span className="text-xs font-mono text-ivory/40">03</span>
@@ -376,13 +334,11 @@ export const Navbar = ({ onOpenLiveModal }) => {
                                 key={item.id}
                                 to={item.path}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className={`py-2.5 flex items-center justify-between gap-3 text-sm transition-colors ${
-                                  isArabic ? 'font-arabic' : 'font-space'
-                                } ${
-                                  isActive
+                                className={`py-2.5 flex items-center justify-between gap-3 text-sm transition-colors ${isArabic ? 'font-arabic' : 'font-space'
+                                  } ${isActive
                                     ? 'text-purewhite font-semibold'
                                     : 'text-ivory/80 hover:text-purewhite'
-                                }`}
+                                  }`}
                               >
                                 <div className="flex items-baseline gap-2.5">
                                   <span className="font-mono text-[11px] font-bold text-signature-red">
@@ -406,10 +362,9 @@ export const Navbar = ({ onOpenLiveModal }) => {
                     to={link.path}
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
-                      `flex items-center justify-between py-2 text-2xl font-space uppercase tracking-tight transition-colors ${
-                        isActive
-                          ? 'text-signature-red font-bold'
-                          : 'text-ivory hover:text-purewhite font-medium'
+                      `flex items-center justify-between py-2 text-2xl font-space uppercase tracking-tight transition-colors ${isActive
+                        ? 'text-signature-red font-bold'
+                        : 'text-ivory hover:text-purewhite font-medium'
                       }`
                     }
                   >

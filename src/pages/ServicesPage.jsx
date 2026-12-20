@@ -1,107 +1,103 @@
-import React, { useState } from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import RadialServices from '../components/RadialServices';
-import AiChatbot from '../components/AiChatbot';
-import LiveStreamModal from '../components/LiveStreamModal';
-import ContactModal from '../components/ContactModal';
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import ServicePageShell from '../components/services/ServicePageShell';
+import ServiceRelatedAndCTA from '../components/services/ServiceRelatedAndCTA';
 import { useLanguage } from '../context/LanguageContext';
-import { CheckCircle2, ArrowRight } from 'lucide-react';
+import { SERVICE_NAV_ITEMS } from '../data/servicesData';
 
 export const ServicesPage = () => {
-  const { t, isRTL } = useLanguage();
-  const [liveStreamOpen, setLiveStreamOpen] = useState(false);
-  const [contactModalOpen, setContactModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState('');
-
-  const handleInquire = (serviceName) => {
-    setSelectedService(serviceName);
-    setContactModalOpen(true);
-  };
+  const { lang } = useLanguage();
+  const isArabic = lang === 'ar';
+  const reducedMotion = useReducedMotion();
 
   return (
-    <div className="min-h-screen bg-obsidian text-purewhite selection:bg-signature-red selection:text-purewhite">
-      <Navbar
-        onOpenLiveModal={() => setLiveStreamOpen(true)}
-        onOpenContactModal={() => setContactModalOpen(true)}
-      />
-
-      <main className="pt-32 pb-24">
-        {/* Page Title */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <span className="text-xs font-mono uppercase tracking-widest text-signature-red block mb-3">
-            03 // CAPABILITIES & DISCIPLINES
-          </span>
-          <h1 className="font-cormorant text-5xl sm:text-7xl font-bold uppercase tracking-tight text-purewhite leading-[0.95]">
-            The Eight <span className="font-cormorant italic text-signature-red">Disciplines.</span>
-          </h1>
-          <p className="mt-4 font-inter text-base text-ivory/80 max-w-2xl leading-relaxed">
-            From arena event management and high-definition studio broadcasting to royal protocol and logistics, discover our turnkey production capabilities.
-          </p>
-        </section>
-
-        {/* The Signature Radial Media Universe */}
-        <RadialServices onSelectServiceInquiry={handleInquire} />
-
-        {/* Detailed Disciplines Breakdown */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-          <div className="border-b border-charcoal pb-4 mb-12 flex items-center justify-between">
-            <h2 className="font-space text-2xl font-bold uppercase tracking-tight text-purewhite">
-              Full Discipline Catalog
-            </h2>
-            <span className="text-xs font-mono text-signature-red">8 SPECIALIZED UNITS</span>
+    <ServicePageShell>
+      {/* 1. EDITORIAL SERVICES DIRECTORY HEADER */}
+      <section className="relative bg-obsidian text-purewhite pt-28 sm:pt-32 pb-10 sm:pb-14 border-b border-charcoal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="inline-flex items-center gap-2.5 mb-3">
+            <span className="w-6 h-[1.5px] bg-signature-red" aria-hidden="true" />
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.26em] text-signature-red">
+              {isArabic ? 'التخصصات والخدمات // 01 — 06' : 'CORE CAPABILITIES // 01 — 06'}
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {t.services.list.map((item) => (
-              <div
+          <h1
+            className={`text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-[0.9] text-purewhite ${isArabic ? 'font-arabic' : 'font-space'
+              }`}
+          >
+            {isArabic ? 'خدمات' : 'OUR'}{' '}
+            <span
+              className={`italic font-semibold text-signature-red ${isArabic ? 'font-arabic-serif' : 'font-cormorant'
+                }`}
+            >
+              {isArabic ? 'واي إس إيه.' : 'SERVICES.'}
+            </span>
+          </h1>
+
+          <p className="mt-5 font-inter text-sm sm:text-base text-ivory/75 max-w-2xl leading-relaxed">
+            {isArabic
+              ? 'اختر أحد التخصصات الستة أدناه لاستكشاف تفاصيل الخدمة ومجالات التنفيذ.'
+              : 'Select any of our six core disciplines below to explore dedicated production, broadcasting, and marketing solutions.'}
+          </p>
+        </div>
+      </section>
+
+      {/* 2. ALL SIX SERVICES — CLICKABLE EDITORIAL TABS */}
+      <section className="w-full bg-charcoal-dark text-purewhite py-10 sm:py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 border border-charcoal bg-obsidian/70">
+            {SERVICE_NAV_ITEMS.map((item, idx) => (
+              <motion.div
                 key={item.id}
-                className="p-8 border border-charcoal/80 bg-charcoal-dark/70 rounded-sm space-y-4 hover:border-signature-red/50 transition-colors"
+                initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
+                className="border-b border-charcoal md:odd:border-e"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-signature-red">
-                    DISCIPLINE {item.id}
-                  </span>
-                  <button
-                    onClick={() => handleInquire(item.name)}
-                    className="text-xs font-space font-semibold uppercase text-ivory/60 hover:text-signature-red inline-flex items-center space-x-1"
-                  >
-                    <span>Request Brief</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                <Link
+                  to={item.path}
+                  className="group p-6 sm:p-8 flex flex-col justify-between gap-6 h-full hover:bg-charcoal/40 transition-colors duration-300 relative overflow-hidden focus:outline-none focus-visible:ring-1 focus-visible:ring-signature-red"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-0 left-0 right-0 h-[2px] bg-signature-red scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left rtl:origin-right"
+                  />
 
-                <h3 className="font-space text-2xl font-bold uppercase text-purewhite">
-                  {item.name}
-                </h3>
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold text-signature-red tracking-widest">
+                      {item.num}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/45">
+                      {isArabic ? item.conceptAr : item.conceptEn}
+                    </span>
+                  </div>
 
-                <p className="font-cormorant italic text-base text-signature-red font-medium">
-                  "{item.tagline}"
-                </p>
-
-                <p className="font-inter text-xs sm:text-sm text-ivory/80 leading-relaxed">
-                  {item.description}
-                </p>
-
-                <div className="pt-2 space-y-1.5">
-                  {item.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-center space-x-2 text-xs font-space text-ivory/90">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-signature-red flex-shrink-0" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
+                  <div className="flex items-end justify-between gap-4">
+                    <h2
+                      className={`text-xl sm:text-2xl font-bold uppercase tracking-tight text-ivory/90 group-hover:text-purewhite transition-colors ${isArabic ? 'font-arabic' : 'font-space'
+                        }`}
+                    >
+                      {isArabic ? item.nameAr : item.nameEn}
+                    </h2>
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="w-5 h-5 text-signature-red shrink-0 transition-transform duration-300 group-hover:translate-x-1.5 rtl:rotate-180 rtl:group-hover:-translate-x-1.5"
+                    />
+                  </div>
+                </Link>
+              </motion.div>
             ))}
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
 
-      <Footer />
-      <AiChatbot onOpenContactModal={() => setContactModalOpen(true)} />
-      <LiveStreamModal isOpen={liveStreamOpen} onClose={() => setLiveStreamOpen(false)} />
-      <ContactModal isOpen={contactModalOpen} preselectedService={selectedService} onClose={() => setContactModalOpen(false)} />
-    </div>
+      {/* 3. FINAL CTA */}
+      <ServiceRelatedAndCTA relatedIds={[]} />
+    </ServicePageShell>
   );
 };
 

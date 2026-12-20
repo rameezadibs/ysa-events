@@ -1,32 +1,21 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 import { translations } from '../data/content';
 
 const LanguageContext = createContext();
 
 export const LanguageProvider = ({ children }) => {
-  const [lang, setLang] = useState(() => {
-    return localStorage.getItem('ysa_lang') || 'en';
-  });
-
-  const isRTL = lang === 'ar';
+  const lang = 'en';
+  const isRTL = false;
 
   useEffect(() => {
-    localStorage.setItem('ysa_lang', lang);
-    document.documentElement.lang = lang;
-    document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
-  }, [lang, isRTL]);
+    localStorage.setItem('ysa_lang', 'en');
+    document.documentElement.lang = 'en';
+    document.documentElement.dir = 'ltr';
+  }, []);
 
-  const toggleLanguage = () => {
-    setLang(prev => (prev === 'en' ? 'ar' : 'en'));
-  };
-
-  const setLanguage = (newLang) => {
-    if (newLang === 'en' || newLang === 'ar') {
-      setLang(newLang);
-    }
-  };
-
-  const t = translations[lang] || translations.en;
+  const toggleLanguage = () => {};
+  const setLanguage = () => {};
+  const t = translations.en;
 
   return (
     <LanguageContext.Provider value={{ lang, isRTL, toggleLanguage, setLanguage, t }}>

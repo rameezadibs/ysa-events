@@ -569,39 +569,133 @@ export const translations = {
 export const kay2TvVideos = [
   {
     id: "v1",
-    youtubeId: "dXbGO6JM4j4",
-    title: "Kay2 Sahar Rida Generation Next : NRE Exam Marks & Answer Key Kyun Nahi? Dr. Ali Ka Big Statement",
-    titleAr: "برنامج Kay2 Sahar — لقاء خاص مع د. علي حول اختبارات NRE وتوجهات الجيل القادم",
-    channel: "Kay2 TV Mornings",
-    date: "Featured Broadcast",
-    dateAr: "بث مميز",
+    youtubeId: "THekTO61g8M",
+    title: "KAY2 TV Featured Program 01",
+    channel: "KAY2 TV",
+    date: "Featured Program",
     category: "Morning Show",
-    thumbnail: "https://i.ytimg.com/vi/dXbGO6JM4j4/hqdefault.jpg",
-    url: "https://youtu.be/dXbGO6JM4j4?si=Ujo4enzPt2feehUf"
+    thumbnail: "https://i.ytimg.com/vi/THekTO61g8M/hqdefault.jpg",
+    url: "https://youtu.be/THekTO61g8M?is=YnVQ6qSJzSTe2lYT"
   },
   {
     id: "v2",
-    youtubeId: "F31Bb3sRyOQ",
-    title: "KAY2 Sehar with Dr. Noor Ul Sabah | Morning Show | Dubai Special | Music, Lifestyle & Entertainment",
-    titleAr: "برنامج KAY2 Sehar مع د. نور الصباح | حلقة دبي الخاصة | موسيقى وترفيه وأسلوب حياة",
-    channel: "Kay2 TV Mornings",
-    date: "Dubai Special",
-    dateAr: "حلقة دبي الخاصة",
-    category: "Dubai Special",
-    thumbnail: "https://i.ytimg.com/vi/F31Bb3sRyOQ/hqdefault.jpg",
-    url: "https://youtu.be/F31Bb3sRyOQ?si=AmfoRyvv0xA83cCL"
+    youtubeId: "b_bSHKO_oFE",
+    title: "KAY2 TV Featured Program 02",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "Morning Show",
+    thumbnail: "https://i.ytimg.com/vi/b_bSHKO_oFE/hqdefault.jpg",
+    url: "https://youtu.be/b_bSHKO_oFE?is=V5ev1B9xc6dex_kU"
   },
   {
     id: "v3",
-    youtubeId: "qXvD_FYF-uA",
-    title: "Kay2 Sehar Mishi: Dr. Mukhtar Ahmed & Dr. Huma Tahir Special Interview on Education & Media Trends",
-    titleAr: "لقاء خاص مع د. مختار أحمد ود. هما طاهر حول التعليم واتجاهات الإعلام",
-    channel: "Kay2 TV Mornings",
-    date: "Special Interview",
-    dateAr: "مقابلة خاصة",
-    category: "Special Interview",
-    thumbnail: "https://i.ytimg.com/vi/qXvD_FYF-uA/hqdefault.jpg",
-    url: "https://youtu.be/qXvD_FYF-uA?si=I2ZsgZuq0LTuK_hs"
+    youtubeId: "mTjwiDfU0PM",
+    title: "KAY2 TV Featured Program 03",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "News Bulletin",
+    thumbnail: "https://i.ytimg.com/vi/mTjwiDfU0PM/hqdefault.jpg",
+    url: "https://youtu.be/mTjwiDfU0PM?is=3Mp0fLnFUaXYWj1Z"
+  },
+  {
+    id: "v4",
+    youtubeId: "yqa9-NMwPDM",
+    title: "KAY2 TV Featured Program 04",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "Entertainment",
+    thumbnail: "https://i.ytimg.com/vi/yqa9-NMwPDM/hqdefault.jpg",
+    url: "https://youtu.be/yqa9-NMwPDM?is=55U2gz-1rZ5IV0Wc"
+  },
+  {
+    id: "v5",
+    youtubeId: "Gmslc44g9g4",
+    title: "KAY2 TV Featured Program 05",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "Outside Broadcast",
+    thumbnail: "https://i.ytimg.com/vi/Gmslc44g9g4/hqdefault.jpg",
+    url: "https://youtu.be/Gmslc44g9g4?is=8td4Kbhli1qysG_z"
+  },
+  {
+    id: "v6",
+    youtubeId: "vMJWNxlEE7g",
+    title: "KAY2 TV Featured Program 06",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "Musical Stage",
+    thumbnail: "https://i.ytimg.com/vi/vMJWNxlEE7g/hqdefault.jpg",
+    url: "https://youtu.be/vMJWNxlEE7g?is=elch1YfPCOV4_eXX"
+  },
+  {
+    id: "v7",
+    youtubeId: "F31Bb3sRyOQ",
+    title: "KAY2 Sehar with Dr. Noor Ul Sabah | Morning Show | Dubai Special",
+    channel: "KAY2 TV",
+    date: "Dubai Special",
+    category: "Morning Show",
+    thumbnail: "https://i.ytimg.com/vi/F31Bb3sRyOQ/hqdefault.jpg",
+    url: "https://youtu.be/F31Bb3sRyOQ?is=n6CwU2AhV7marYsP"
+  },
+  {
+    id: "v8",
+    youtubeId: "Do-ndRZEoVY",
+    title: "KAY2 TV Featured Program 08",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "Entertainment",
+    thumbnail: "https://i.ytimg.com/vi/Do-ndRZEoVY/hqdefault.jpg",
+    url: "https://youtu.be/Do-ndRZEoVY?is=K4OfULXybQ9xQvCP"
+  },
+  {
+    id: "v9",
+    youtubeId: "UZeGEjrJ-0I",
+    title: "KAY2 TV Featured Program 09",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "Outside Broadcast",
+    thumbnail: "https://i.ytimg.com/vi/UZeGEjrJ-0I/hqdefault.jpg",
+    url: "https://youtu.be/UZeGEjrJ-0I?is=c3wt6diT4OTr1uwu"
+  },
+  {
+    id: "v10",
+    youtubeId: "mVL1F3M_aes",
+    title: "KAY2 TV Featured Program 10",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "News Bulletin",
+    thumbnail: "https://i.ytimg.com/vi/mVL1F3M_aes/hqdefault.jpg",
+    url: "https://youtu.be/mVL1F3M_aes?is=oKvuLPF5Q2jJiBQG"
+  },
+  {
+    id: "v11",
+    youtubeId: "E3iegQy5TyA",
+    title: "KAY2 TV Featured Program 11",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "Entertainment",
+    thumbnail: "https://i.ytimg.com/vi/E3iegQy5TyA/hqdefault.jpg",
+    url: "https://youtu.be/E3iegQy5TyA?is=80okRsgnLUtScdST"
+  },
+  {
+    id: "v12",
+    youtubeId: "AA_0Ydkx44U",
+    title: "KAY2 TV Featured Program 12",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "Musical Stage",
+    thumbnail: "https://i.ytimg.com/vi/AA_0Ydkx44U/hqdefault.jpg",
+    url: "https://youtu.be/AA_0Ydkx44U?is=P1c_WUx_x-FiuPco"
+  },
+  {
+    id: "v13",
+    youtubeId: "nlL4F0QDSlw",
+    title: "KAY2 TV Featured Program 13",
+    channel: "KAY2 TV",
+    date: "Featured Program",
+    category: "Outside Broadcast",
+    thumbnail: "https://i.ytimg.com/vi/nlL4F0QDSlw/hqdefault.jpg",
+    url: "https://youtu.be/nlL4F0QDSlw?is=epRZJ47M-EYvbSij"
   }
 ];
 

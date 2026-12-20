@@ -31,6 +31,12 @@ export const HeroSection = ({ onOpenShowreel, onExploreServices }) => {
       </motion.div>
     </div>
     <motion.div className="cinema-hero__brand" {...reveal(.6)}><ReferenceLogo /></motion.div>
+    <motion.img
+      src="/logo2.png"
+      alt="YSA Media Partner Logo"
+      {...reveal(.55)}
+      className="absolute top-24 right-[4%] z-20 h-14 sm:h-20 w-auto object-contain pointer-events-none select-none"
+    />
     <div className="cinema-hero__progress" aria-hidden="true"><i /><i /><i /><i /></div>
     <button type="button" className="cinema-hero__scroll" onClick={onExploreServices} aria-label={t.hero.ctaExplore}><span>{isRTL ? t.hero.scrollHint : 'SCROLL'}</span><motion.span animate={reducedMotion ? {} : { y: [0, 5, 0] }} transition={{ duration: 2.8, repeat: Infinity }}><ArrowDown size={28} strokeWidth={1.4} aria-hidden="true" /></motion.span></button>
     <AudioLines className="cinema-hero__audio" size={28} aria-hidden="true" />

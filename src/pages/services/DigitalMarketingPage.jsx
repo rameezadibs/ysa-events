@@ -138,9 +138,9 @@ export const DigitalMarketingPage = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="max-w-5xl">
             {/* Interactive Index List */}
-            <div className="lg:col-span-7 divide-y divide-charcoal border-y border-charcoal">
+            <div className="divide-y divide-charcoal border-y border-charcoal">
               {copy.offerings.map((item, idx) => {
                 const isSelected = activeOffering === idx;
                 return (
@@ -188,28 +188,6 @@ export const DigitalMarketingPage = () => {
                   </button>
                 );
               })}
-            </div>
-
-            {/* Layered Editorial Campaign Photography */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="relative">
-                <div className="border border-charcoal bg-charcoal-dark overflow-hidden">
-                  <img
-                    src={copy.strategyImage}
-                    alt={copy.strategyAlt}
-                    loading="lazy"
-                    className="w-full aspect-[4/3] object-cover object-center"
-                  />
-                </div>
-                <div className="relative -mt-12 ms-8 sm:ms-12 border-2 border-obsidian shadow-2xl overflow-hidden bg-charcoal-dark max-w-[82%]">
-                  <img
-                    src={copy.workspaceImage}
-                    alt={copy.workspaceAlt}
-                    loading="lazy"
-                    className="w-full aspect-[16/10] object-cover object-center"
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </div>

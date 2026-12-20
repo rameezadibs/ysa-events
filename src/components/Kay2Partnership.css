@@ -1,57 +1,667 @@
-.kay2-partnership { --kay2-red: #d71920; background: #171717; color: #f4f0ea; font-family: 'Space Grotesk', sans-serif; }
-.kay2-intro { display: grid; grid-template-columns: 45% 55%; background: #f4f0ea; color: #080808; padding: clamp(24px, 2.2vw, 40px) 3.5%; }
-.kay2-editorial { min-width: 0; padding-right: 3.5vw; }
-.kay2-eyebrow { border-left: 5px solid var(--kay2-red); padding-left: 16px; color: #b20c15; font-size: clamp(12px, 1.5vw, 24px); font-weight: 700; letter-spacing: .08em; line-height: 1.35; margin-bottom: 18px; }
-.kay2-editorial h2 { margin: 0; letter-spacing: -.065em; line-height: .95; }
-.kay2-editorial h2 span { display: block; font-size: clamp(38px, 5.8vw, 112px); font-weight: 700; white-space: nowrap; }
-.kay2-editorial h2 em { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(72px, 8.2vw, 158px); letter-spacing: -.055em; line-height: .85; color: var(--kay2-red); }
-.kay2-copy { align-self: center; border-left: 1px solid #c5bdb2; padding-left: 3vw; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.5; }
-.kay2-copy h3 { font-size: inherit; font-weight: 700; margin-bottom: 10px; }
-.kay2-copy p + p { margin-top: 14px; }
-.kay2-showcase { display: grid; grid-template-columns: 35.5% 64.5%; }
-.kay2-selector { padding: 2.2vw 1.7vw 3vw 2.4vw; }
-.kay2-selector button { position: relative; display: block; width: 100%; text-align: left; padding: 2.2vw 0 2.2vw 1.3vw; font-size: clamp(20px, 2.15vw, 38px); line-height: 1.2; font-weight: 400; color: #f4f0ea; min-height: 80px; transition: color .2s; }
-.kay2-selector button + button { border-top: 1px solid #8e8982; }
-.kay2-selector button[aria-selected='true'] { font-weight: 700; }
-.kay2-selector button:hover { color: #fff; }
-.kay2-active-line { position: absolute; width: 5px; left: -5px; top: 24%; bottom: 24%; background: var(--kay2-red); }
-.kay2-partnership :is(button, a, [role='tabpanel']):focus-visible { outline: 3px solid var(--kay2-red); outline-offset: -3px; }
-.kay2-feature { position: relative; min-width: 0; aspect-ratio: 2.05; }
-.kay2-panel, .kay2-photo { position: absolute; inset: 0; }
-.kay2-photo { overflow: hidden; }
-.kay2-photo img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 44%; }
-.kay2-image-note { position: absolute; top: 12px; right: 12px; background: rgb(23 23 23 / 80%); padding: 4px 8px; color: #fff; font: 10px/1.4 'Inter', sans-serif; }
-.kay2-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 65px 3.5% 3%; background: linear-gradient(transparent, rgb(10 10 10 / 90%)); }
-.kay2-caption h3, .kay2-caption p { padding-left: 18px; border-left: 5px solid var(--kay2-red); }
-.kay2-caption h3 { font-size: clamp(22px, 2.25vw, 40px); line-height: 1.12; font-weight: 700; padding-bottom: 5px; }
-.kay2-caption p { font-size: clamp(14px, 1.3vw, 22px); line-height: 1.4; }
-.kay2-cta { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 17px 3.5%; background: var(--kay2-red); }
-.kay2-cta p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(28px, 3.4vw, 62px); font-style: italic; font-weight: 600; line-height: 1.1; }
-.kay2-cta a { background: #f4f0ea; color: #080808; font-size: clamp(13px, 1.4vw, 24px); font-weight: 700; padding: 13px 25px; text-align: center; flex-shrink: 0; transition: background .2s; }
-.kay2-cta a:hover { background: #fff; }
-.kay2-cta a:focus-visible { outline-color: #080808; outline-offset: 4px; }
-@media (max-width: 767px) {
-  .kay2-intro { grid-template-columns: 1fr; padding: 28px 22px; gap: 25px; }
-  .kay2-editorial { padding: 0; }
-  .kay2-eyebrow { font-size: clamp(10px, 3.1vw, 17px); padding-left: 11px; margin-bottom: 20px; }
-  .kay2-editorial h2 span { font-size: clamp(34px, 10vw, 76px); }
-  .kay2-editorial h2 em { font-size: clamp(70px, 18vw, 132px); }
-  .kay2-copy { border-left: 0; border-top: 1px solid #c5bdb2; padding: 20px 0 0; font-size: 16px; }
-  .kay2-showcase { grid-template-columns: 1fr; }
-  .kay2-selector { padding: 10px 22px; }
-  .kay2-selector button { min-height: 58px; font-size: 18px; padding: 17px 10px 17px 16px; }
-  .kay2-active-line { left: 0; width: 4px; }
-  .kay2-feature { aspect-ratio: auto; }
-  .kay2-panel { position: relative; }
-  .kay2-photo { position: relative; aspect-ratio: 16 / 9; }
-  .kay2-caption { position: relative; background: #171717; padding: 20px 22px 25px; }
-  .kay2-caption h3 { font-size: 23px; }
-  .kay2-caption p { font-size: 15px; }
-  .kay2-image-note { font-size: 9px; top: 8px; right: 8px; }
-  .kay2-cta { flex-direction: column; align-items: stretch; padding: 24px 22px; gap: 20px; }
-  .kay2-cta p { font-size: clamp(30px, 7vw, 48px); }
-  .kay2-cta a { font-size: 16px; padding: 16px 12px; }
+.kay2-partnership {
+  --kay2-red: #d71920;
+  --kay2-black: #080808;
+  --kay2-panel: #121212;
+  --kay2-border: #262626;
+  background: var(--kay2-panel);
+  color: #f4f0ea;
+  font-family: 'Space Grotesk', sans-serif;
 }
+
+/* 1. PRESERVED IVORY EDITORIAL HEADER */
+.kay2-intro {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  background: #f4f0ea;
+  color: #080808;
+  padding: clamp(24px, 2.2vw, 40px) 3.5%;
+}
+.kay2-editorial {
+  min-width: 0;
+  padding-right: 3.5vw;
+}
+.kay2-eyebrow {
+  border-left: 5px solid var(--kay2-red);
+  padding-left: 16px;
+  color: #b20c15;
+  font-size: clamp(12px, 1.5vw, 24px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+.kay2-editorial h2 {
+  margin: 0;
+  letter-spacing: -0.065em;
+  line-height: 0.95;
+}
+.kay2-editorial h2 span {
+  display: block;
+  font-size: clamp(38px, 5.8vw, 112px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.kay2-editorial h2 em {
+  display: block;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(72px, 8.2vw, 158px);
+  letter-spacing: -0.055em;
+  line-height: 0.85;
+  color: var(--kay2-red);
+}
+.kay2-copy {
+  align-self: center;
+  border-left: 1px solid #c5bdb2;
+  padding-left: 3vw;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.5;
+}
+.kay2-copy h3 {
+  font-size: inherit;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.kay2-copy p + p {
+  margin-top: 14px;
+}
+
+/* 2. THE BROADCAST GALLERY — FEATURED PROGRAMME SHOWCASE */
+.kay2-showcase {
+  display: grid;
+  grid-template-columns: 34% 66%;
+  border-top: 1px solid var(--kay2-border);
+  background: var(--kay2-black);
+}
+
+.kay2-selector {
+  padding: clamp(28px, 3vw, 48px) clamp(20px, 2.2vw, 36px);
+  border-right: 1px solid var(--kay2-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kay2-selector-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(244, 240, 234, 0.5);
+  margin: 0 0 18px;
+}
+
+.kay2-selector button {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: clamp(18px, 1.8vw, 28px) 8px clamp(18px, 1.8vw, 28px) 18px;
+  font-size: clamp(18px, 1.75vw, 28px);
+  line-height: 1.25;
+  font-weight: 400;
+  color: rgba(244, 240, 234, 0.68);
+  transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.kay2-selector button + button {
+  border-top: 1px solid var(--kay2-border);
+}
+
+.kay2-selector button[aria-selected='true'] {
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.kay2-selector button:hover {
+  color: #ffffff;
+}
+
+.kay2-tab-num {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--kay2-red);
+  flex-shrink: 0;
+}
+
+.kay2-tab-name {
+  min-width: 0;
+}
+
+.kay2-active-line {
+  position: absolute;
+  width: 4px;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  background: var(--kay2-red);
+}
+
+.kay2-partnership :is(button, a, [role='tabpanel']):focus-visible {
+  outline: 2px solid var(--kay2-red);
+  outline-offset: 2px;
+}
+
+/* Right: Artwork Frame + Programme Details Beside Poster */
+.kay2-feature {
+  min-width: 0;
+  padding: clamp(28px, 3vw, 48px) clamp(24px, 3.5vw, 56px);
+  background: #0d0d0d;
+  display: flex;
+  align-items: center;
+}
+
+.kay2-stage {
+  display: grid;
+  grid-template-columns: minmax(240px, 340px) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+  width: 100%;
+}
+
+.kay2-poster-column {
+  min-width: 0;
+}
+
+.kay2-poster-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  background: #080808;
+  border: 1px solid var(--kay2-border);
+  padding: 10px;
+  cursor: zoom-in;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.kay2-poster-trigger:hover {
+  border-color: var(--kay2-red);
+  transform: translateY(-3px);
+}
+
+.kay2-poster-frame {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.kay2-poster-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.kay2-expand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(244, 240, 234, 0.7);
+  transition: color 0.25s ease;
+}
+
+.kay2-poster-trigger:hover .kay2-expand-badge,
+.kay2-coverage-poster-btn:hover .kay2-expand-badge {
+  color: var(--kay2-red);
+}
+
+.kay2-details-column {
+  min-width: 0;
+}
+
+.kay2-caption {
+  border-left: 3px solid var(--kay2-red);
+  padding-left: clamp(16px, 2vw, 28px);
+}
+
+.kay2-panel-meta {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--kay2-red);
+  margin-bottom: 10px;
+}
+
+.kay2-caption h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 34px);
+  line-height: 1.12;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.kay2-presenter {
+  margin: 10px 0 0;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(18px, 1.5vw, 24px);
+  color: #f4f0ea;
+  opacity: 0.9;
+}
+
+.kay2-description {
+  margin: 16px 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.6;
+  color: rgba(244, 240, 234, 0.78);
+  max-width: 44ch;
+}
+
+.kay2-preview-btn {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid rgba(244, 240, 234, 0.3);
+  color: #f4f0ea;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+}
+
+.kay2-preview-btn:hover {
+  border-color: var(--kay2-red);
+  background: var(--kay2-red);
+  color: #ffffff;
+}
+
+/* 3. MORE FROM KAY2 TV — COMPACT 2-POSTER COVERAGE GALLERY */
+.kay2-coverage {
+  background: #101010;
+  border-top: 1px solid var(--kay2-border);
+  padding: clamp(32px, 3.5vw, 56px) 3.5%;
+}
+
+.kay2-coverage-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--kay2-border);
+}
+
+.kay2-coverage-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kay2-coverage-rule {
+  width: 24px;
+  height: 2px;
+  background: var(--kay2-red);
+}
+
+.kay2-coverage-eyebrow {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: rgba(244, 240, 234, 0.65);
+}
+
+.kay2-coverage-header h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.kay2-coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 44px);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.kay2-coverage-item {
+  display: grid;
+  grid-template-columns: minmax(150px, 230px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  background: #0a0a0a;
+  border: 1px solid var(--kay2-border);
+  padding: 16px;
+}
+
+.kay2-coverage-poster-btn {
+  display: block;
+  width: 100%;
+  background: #050505;
+  border: 1px solid #1f1f1f;
+  padding: 8px;
+  cursor: zoom-in;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.kay2-coverage-poster-btn:hover {
+  border-color: var(--kay2-red);
+  transform: translateY(-2px);
+}
+
+.kay2-coverage-frame {
+  width: 100%;
+  aspect-ratio: 1092 / 1441;
+  background: #050505;
+  overflow: hidden;
+}
+
+.kay2-coverage-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.kay2-coverage-meta h4 {
+  margin: 0 0 8px;
+  font-size: clamp(16px, 1.35vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.kay2-coverage-meta p {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(244, 240, 234, 0.72);
+}
+
+/* 4. PRESERVED TELEVISION ADVERTISING CTA */
+.kay2-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 17px 3.5%;
+  background: var(--kay2-red);
+}
+.kay2-cta p {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(28px, 3.4vw, 62px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+.kay2-cta a {
+  background: #f4f0ea;
+  color: #080808;
+  font-size: clamp(13px, 1.4vw, 24px);
+  font-weight: 700;
+  padding: 13px 25px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.kay2-cta a:hover {
+  background: #fff;
+}
+.kay2-cta a:focus-visible {
+  outline-color: #080808;
+  outline-offset: 4px;
+}
+
+/* 5. FULLSCREEN ACCESSIBLE POSTER LIGHTBOX */
+.kay2-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(8, 8, 8, 0.96);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 24px 24px;
+}
+
+.kay2-lightbox-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--kay2-border);
+}
+
+.kay2-lightbox-info {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.kay2-lightbox-count {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--kay2-red);
+  flex-shrink: 0;
+}
+
+.kay2-lightbox-title {
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kay2-lightbox-close {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--kay2-border);
+  background: #141414;
+  color: #f4f0ea;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.kay2-lightbox-close:hover {
+  border-color: var(--kay2-red);
+  background: var(--kay2-red);
+  color: #ffffff;
+}
+
+.kay2-lightbox-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 16px;
+}
+
+.kay2-lightbox-media {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kay2-lightbox-media img {
+  max-width: min(86vw, 620px);
+  max-height: calc(100dvh - 120px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border: 1px solid var(--kay2-border);
+  background: #050505;
+}
+
+.kay2-lightbox-nav {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--kay2-border);
+  background: #141414;
+  color: #f4f0ea;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.kay2-lightbox-nav:hover {
+  border-color: var(--kay2-red);
+  background: var(--kay2-red);
+  color: #ffffff;
+}
+
+/* TABLET & MOBILE RESPONSIVENESS */
+@media (max-width: 1024px) {
+  .kay2-showcase {
+    grid-template-columns: 1fr;
+  }
+  .kay2-selector {
+    border-right: 0;
+    border-bottom: 1px solid var(--kay2-border);
+    padding: 24px 3.5%;
+  }
+  .kay2-coverage-item {
+    grid-template-columns: 1fr;
+  }
+  .kay2-coverage-poster-btn {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .kay2-coverage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .kay2-intro {
+    grid-template-columns: 1fr;
+    padding: 28px 22px;
+    gap: 25px;
+  }
+  .kay2-editorial {
+    padding: 0;
+  }
+  .kay2-eyebrow {
+    font-size: clamp(10px, 3.1vw, 17px);
+    padding-left: 11px;
+    margin-bottom: 20px;
+  }
+  .kay2-editorial h2 span {
+    font-size: clamp(34px, 10vw, 76px);
+  }
+  .kay2-editorial h2 em {
+    font-size: clamp(70px, 18vw, 132px);
+  }
+  .kay2-copy {
+    border-left: 0;
+    border-top: 1px solid #c5bdb2;
+    padding: 20px 0 0;
+    font-size: 16px;
+  }
+  .kay2-selector {
+    padding: 18px 22px;
+  }
+  .kay2-selector button {
+    font-size: 18px;
+    padding: 15px 8px 15px 14px;
+  }
+  .kay2-feature {
+    padding: 24px 22px;
+  }
+  .kay2-stage {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .kay2-poster-column {
+    max-width: 340px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .kay2-caption {
+    padding-left: 14px;
+  }
+  .kay2-coverage {
+    padding: 28px 22px;
+  }
+  .kay2-coverage-item {
+    grid-template-columns: 1fr;
+  }
+  .kay2-coverage-poster-btn {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+  .kay2-cta {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 22px;
+    gap: 20px;
+  }
+  .kay2-cta p {
+    font-size: clamp(30px, 7vw, 48px);
+  }
+  .kay2-cta a {
+    font-size: 16px;
+    padding: 16px 12px;
+  }
+  .kay2-lightbox {
+    padding: 12px 12px 16px;
+  }
+  .kay2-lightbox-nav {
+    position: absolute;
+    bottom: 12px;
+    z-index: 2;
+  }
+  .kay2-lightbox-prev {
+    left: 12px;
+  }
+  .kay2-lightbox-next {
+    right: 12px;
+  }
+  .kay2-lightbox-media img {
+    max-width: 94vw;
+    max-height: calc(100dvh - 180px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .kay2-partnership *, .kay2-partnership *::before { transition: none !important; }
+  .kay2-partnership *,
+  .kay2-partnership *::before {
+    transition: none !important;
+  }
 }

@@ -71,7 +71,7 @@ export const LiveStreamModal = ({ isOpen, onClose }) => {
             {isLiveOnline ? (
               // Active Live Broadcast Stream Player (Embedded Kay2 TV Broadcast Feed)
               <iframe
-                src="https://www.youtube-nocookie.com/embed/live_stream?channel=UC4gS7pT7cM3v8-KAY2TELEVISION&autoplay=1&mute=0"
+                src="https://www.mjunoon.tv/embedplayer/kay2-tv-live.html"
                 title="Kay2 TV Official Live Broadcast"
                 className="w-full h-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

@@ -36,50 +36,18 @@ export const VideosPage = () => {
         onOpenContactModal={() => setContactModalOpen(true)}
       />
 
-      <main className="pt-32 pb-24">
-        {/* Page Header */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-          <div className="flex items-center space-x-2 text-xs font-mono uppercase tracking-widest text-signature-red mb-3">
-            <Radio className="w-4 h-4 animate-pulse" />
-            <span>04 // KAY2 TV BROADCAST ARCHIVE & VIDEO SUITE</span>
-          </div>
-
-          <h1 className="font-cormorant text-5xl sm:text-7xl font-bold uppercase tracking-tight text-purewhite leading-[0.95]">
-            Content That Stays <span className="font-cormorant italic text-signature-red">in Motion.</span>
-          </h1>
-
-          <p className="mt-4 font-inter text-base text-ivory/80 max-w-2xl leading-relaxed">
-            Auto-synced broadcasts, episodic series, musical extravaganzas, and Outside Broadcast coverage from our partner network, Kay2 TV.
-          </p>
-        </section>
-
+      <main className="pt-28 pb-24">
         {/* Live Broadcast Feature Section */}
         <LiveBroadcastSection
           onOpenLiveModal={() => setLiveStreamOpen(true)}
           onPlayVideo={handlePlayVideo}
         />
 
-        {/* Category Filters */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex items-center space-x-2 overflow-x-auto pb-4 no-scrollbar border-b border-charcoal">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded text-xs font-space font-semibold uppercase tracking-wider transition-all whitespace-nowrap ${
-                  activeCategory === cat
-                    ? 'bg-signature-red text-purewhite shadow-red-subtle'
-                    : 'bg-charcoal text-ivory/70 hover:text-purewhite hover:bg-charcoal-light'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
+        {/* Videos Grid */}
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           {/* Video Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 pt-8">
-            {filteredVideos.map((video) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {kay2TvVideos.map((video) => (
               <div
                 key={video.id}
                 onClick={() => handlePlayVideo(video)}

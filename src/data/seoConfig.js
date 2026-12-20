@@ -135,6 +135,7 @@ export const organizationSchema = {
   description:
     'Dubai-based media and marketing company specializing in video production, TV advertising, digital marketing, event management, and broadcasting.',
   email: 'info@ysamedia.ae',
+  telephone: '+971504611230',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Dubai',

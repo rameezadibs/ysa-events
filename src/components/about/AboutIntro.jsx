@@ -10,10 +10,10 @@ export const AboutIntro = ({ copy }) => {
       className="relative w-full bg-ivory text-obsidian pt-12 sm:pt-16 pb-8 sm:pb-10 overflow-hidden selection:bg-signature-red selection:text-purewhite"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Top Row: Enormous Left Headline + Two Editorial Text Columns on Right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pb-8 border-b border-obsidian/15">
-          
+
           {/* Left Headline */}
           <motion.div
             initial={reducedMotion ? false : { opacity: 0, y: 20 }}
@@ -51,29 +51,6 @@ export const AboutIntro = ({ copy }) => {
             </p>
           </motion.div>
         </div>
-
-        {/* Middle: Narrow Backstage Photographic Strip */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.85 }}
-          className="py-6 sm:py-8"
-        >
-          <div className="relative w-full h-56 sm:h-72 md:h-96 lg:h-[440px] overflow-hidden bg-charcoal-dark">
-            <img
-              src="/about/whatyousee.png"
-              alt={copy.stripAlt}
-              className="w-full h-full object-cover object-[center_25%] filter grayscale-[25%] contrast-[1.06]"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-obsidian/55 via-transparent to-obsidian/35 pointer-events-none" />
-            <div className="absolute bottom-3 left-4 rtl:left-auto rtl:right-4 flex items-center space-x-2 rtl:space-x-reverse text-[10px] font-mono uppercase tracking-[0.25em] text-purewhite bg-obsidian/75 px-3 py-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-signature-red" />
-              <span>{copy.stripCaption}</span>
-            </div>
-          </div>
-        </motion.div>
 
         {/* Bottom Typographic Statement */}
         <div className="pt-3 border-t border-obsidian/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

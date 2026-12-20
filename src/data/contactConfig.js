@@ -11,12 +11,12 @@ export const contactConfig = {
   email: 'info@ysamedia.ae',
 
   // WhatsApp: set digits-only international number (e.g. '971501234567') once confirmed
-  whatsappNumber: null,
-  whatsappDisplay: null,
+  whatsappNumber: '971504611230',
+  whatsappDisplay: '050 461 1230',
 
   // Direct telephone: set E.164 & display string once confirmed (e.g. '+97141234567')
-  phoneNumber: null,
-  phoneDisplay: null,
+  phoneNumber: '+971504611230',
+  phoneDisplay: '050 461 1230',
 
   // Confirmed general location (do not invent street address unless confirmed)
   location: {

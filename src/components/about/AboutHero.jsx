@@ -1,32 +1,10 @@
-import React, { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { useLanguage } from '../../context/LanguageContext';
-import './AboutHero.css';
+import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowDown } from 'lucide-react';
 
 export const AboutHero = () => {
-  const { isRTL } = useLanguage();
   const reducedMotion = useReducedMotion();
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const parallaxY = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 35]);
-  const copy = isRTL ? {
-    eyebrow: 'عن YSA MEDIA', lines: ['اللحظة', 'التي تسبق'], accent: 'اللحظة.',
-    subtitle: 'كل تجربة لا تُنسى تبدأ قبل أن تُضاء الأضواء بوقت طويل.',
-    cta: 'اكتشف قصتنا', label: 'وراء كل تجربة',
-    strip: ['تفكير إبداعي', 'دقة تقنية', 'تنفيذ متكامل'],
-    alt: 'فريق إنتاج يعبر كواليس المسرح نحو قاعة ضخمة مكتظة بالجمهور تحت الأضواء'
-  } : {
-    eyebrow: 'ABOUT YSA MEDIA', lines: ['THE MOMENT', 'BEFORE THE'], accent: 'MOMENT.',
-    subtitle: 'Every unforgettable experience begins long before the spotlight turns on.',
-    cta: 'DISCOVER OUR STORY', label: 'BEHIND EVERY EXPERIENCE',
-    strip: ['CREATIVE THINKING', 'TECHNICAL PRECISION', 'CONNECTED EXECUTION'],
-    alt: 'Production crew carrying equipment through dark backstage curtains toward a packed arena illuminated by white spotlights'
-  };
-  const reveal = (delay, y = 16) => ({
-    initial: reducedMotion ? false : { opacity: 0, y },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.65, delay: reducedMotion ? 0 : delay, ease: [0.22, 1, 0.36, 1] }
-  });
+
   const discover = (event) => {
     const target = document.getElementById('about-intro');
     if (!target) return;
@@ -34,29 +12,113 @@ export const AboutHero = () => {
     const header = document.querySelector('header');
     const top = target.getBoundingClientRect().top + window.scrollY - (header?.offsetHeight || 80);
     window.scrollTo({ top, behavior: reducedMotion ? 'instant' : 'smooth' });
-    target.setAttribute('tabindex', '-1');
-    target.focus({ preventScroll: true });
-    target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
-    window.history.replaceState(null, '', '#about-intro');
   };
 
+  const pillars = [
+    { num: '01', label: 'CREATIVE THINKING' },
+    { num: '02', label: 'TECHNICAL PRECISION' },
+    { num: '03', label: 'CONNECTED EXECUTION' },
+  ];
+
   return (
-    <section ref={heroRef} className="about-cinema" aria-labelledby="about-cinema-title">
-      <motion.div className="about-cinema__photo" initial={reducedMotion ? false : { clipPath: 'polygon(45% 0, 100% 0, 100% 100%, 18% 100%)', opacity: 0 }} animate={{ clipPath: 'polygon(28% 0, 100% 0, 100% 100%, 0% 100%)', opacity: 1 }} transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}>
-        <motion.img style={{ y: parallaxY }} src="/about/hero.png" width="1536" height="1024" alt={copy.alt} fetchPriority="high" loading="eager" />
-      </motion.div>
-      <div className="about-cinema__content">
-        <motion.div {...reveal(0.1, 0)} className="about-cinema__eyebrow"><i aria-hidden="true" /><span>{copy.eyebrow}</span><b aria-hidden="true" /></motion.div>
-        <h1 id="about-cinema-title" className="about-cinema__headline">
-          {copy.lines.map((line, index) => <span className="about-cinema__line" key={line}><motion.span {...reveal(0.2 + index * 0.1, 45)}>{line}</motion.span></span>)}
-          <span className="about-cinema__line about-cinema__accent"><motion.em {...reveal(0.4, 55)}>{copy.accent}</motion.em></span>
-        </h1>
-        <motion.p {...reveal(0.5)} className="about-cinema__description">{copy.subtitle}</motion.p>
-        <motion.a {...reveal(0.6)} className="about-cinema__cta" href="#about-intro" onClick={discover}>{copy.cta}</motion.a>
+    <section
+      aria-labelledby="about-hero-title"
+      className="relative bg-obsidian text-purewhite pt-28 sm:pt-32 pb-12 sm:pb-16 border-b border-charcoal overflow-hidden selection:bg-signature-red selection:text-purewhite"
+    >
+      {/* Subtle Architectural Framing Lines */}
+      <div className="absolute inset-0 pointer-events-none select-none" aria-hidden="true">
+        <div className="absolute top-0 bottom-0 left-6 sm:left-12 lg:left-24 w-[1px] bg-charcoal/40" />
+        <div className="absolute top-0 bottom-0 right-6 sm:right-12 lg:right-24 w-[1px] bg-charcoal/40" />
+        <div className="absolute -bottom-8 right-6 lg:right-16 font-space font-black text-[130px] sm:text-[200px] lg:text-[260px] leading-none text-purewhite/[0.025] tracking-tighter">
+          YSA
+        </div>
       </div>
-      <motion.p {...reveal(0.65, 0)} className="about-cinema__label">{copy.label}</motion.p>
-      <motion.p {...reveal(0.7, 0)} className="about-cinema__strip">{copy.strip.map((item, index) => <React.Fragment key={item}>{index > 0 && <span aria-hidden="true">/</span>}<span>{item}</span></React.Fragment>)}</motion.p>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Top Metadata Bar */}
+        <motion.div
+          initial={reducedMotion ? false : { opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55 }}
+          className="flex items-center justify-between border-b border-charcoal pb-4 mb-10 sm:mb-14"
+        >
+          <div className="inline-flex items-center gap-2.5 font-space text-xs font-bold uppercase tracking-[0.28em] text-ivory/85">
+            <span className="w-2 h-2 rounded-full bg-signature-red inline-block" />
+            <span>ABOUT YSA MEDIA</span>
+          </div>
+          <span className="font-mono text-[10px] sm:text-xs uppercase tracking-[0.24em] text-ivory/45">
+            DUBAI · UNITED ARAB EMIRATES
+          </span>
+        </motion.div>
+
+        {/* Main 12-Column Editorial Composition */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          {/* Left: Oversized Monumental Typography */}
+          <div className="lg:col-span-8">
+            <h1 id="about-hero-title" className="uppercase tracking-tight leading-[0.88] select-none">
+              <motion.span
+                initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+                className="block font-space font-extrabold text-5xl sm:text-7xl lg:text-8xl xl:text-[6.25rem] text-purewhite"
+              >
+                THE MOMENT
+              </motion.span>
+              <motion.span
+                initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="block font-space font-extrabold text-5xl sm:text-7xl lg:text-8xl xl:text-[6.25rem] text-ivory/85"
+              >
+                BEFORE THE
+              </motion.span>
+              <motion.span
+                initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.75, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                className="block font-cormorant italic font-semibold text-6xl sm:text-8xl lg:text-9xl xl:text-[7.5rem] text-signature-red pt-1"
+              >
+                MOMENT.
+              </motion.span>
+            </h1>
+          </div>
+
+          {/* Right: Manifesto Statement, Pillars & CTA */}
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.22 }}
+            className="lg:col-span-4 space-y-6 lg:border-s lg:border-charcoal lg:ps-8"
+          >
+            <p className="font-inter text-base sm:text-lg text-ivory/85 leading-relaxed border-s-2 border-signature-red ps-4">
+              Every unforgettable experience begins long before the spotlight turns on.
+            </p>
+
+            <div className="divide-y divide-charcoal border-y border-charcoal">
+              {pillars.map((pillar) => (
+                <div
+                  key={pillar.num}
+                  className="py-2.5 flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em]"
+                >
+                  <span className="text-signature-red font-bold">{pillar.num}</span>
+                  <span className="text-ivory/75">{pillar.label}</span>
+                </div>
+              ))}
+            </div>
+
+            <a
+              href="#about-intro"
+              onClick={discover}
+              className="group inline-flex items-center gap-3 px-6 py-3.5 bg-signature-red hover:bg-purewhite text-purewhite hover:text-obsidian font-space text-xs font-bold uppercase tracking-[0.2em] rounded-sm transition-colors duration-300"
+            >
+              <span>DISCOVER OUR STORY</span>
+              <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
+          </motion.div>
+        </div>
+      </div>
     </section>
   );
 };
+
 export default AboutHero;

@@ -47,17 +47,6 @@ export const AboutVisionMissionCTA = ({ diptych, cta, onOpenContactModal }) => {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="relative bg-charcoal-dark text-purewhite px-6 sm:px-12 lg:px-16 pt-12 sm:pt-16 pb-14 sm:pb-20 flex flex-col justify-between overflow-hidden"
         >
-          {/* Subtle Atmospheric Texture */}
-          <div className="absolute inset-0 pointer-events-none select-none">
-            <img
-              src="/about/approach-imagine.jpg"
-              alt="Stage fly-tower engineering"
-              className="w-full h-full object-cover opacity-20 filter grayscale contrast-125"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-charcoal-dark via-charcoal-dark/75 to-charcoal-dark/85" />
-          </div>
-
           <div className="relative z-10">
             <span className="inline-flex items-center space-x-2 rtl:space-x-reverse font-mono text-xs font-bold uppercase tracking-[0.28em] text-ivory/75 mb-5 sm:mb-6">
               <span className="w-5 h-[1.5px] bg-signature-red" />
@@ -88,15 +77,8 @@ export const AboutVisionMissionCTA = ({ diptych, cta, onOpenContactModal }) => {
           {/* Editorial Print Matting Frame */}
           <div className="relative bg-obsidian text-purewhite overflow-hidden shadow-2xl border border-obsidian/10">
             
-            {/* Atmospheric Photograph: Empty Arena / Stage After Event */}
-            <div className="relative h-[480px] sm:h-[520px] lg:h-[560px] w-full overflow-hidden">
-              <img
-                src={cta.image}
-                alt={cta.alt}
-                className="w-full h-full object-cover object-center filter brightness-[0.55] contrast-[1.08]"
-                loading="lazy"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-obsidian/30" />
+            {/* Editorial Dark Frame (No Photograph) */}
+            <div className="relative h-[420px] sm:h-[460px] lg:h-[480px] w-full overflow-hidden bg-obsidian">
 
               {/* Inner Editorial Composition */}
               <div className="absolute inset-0 flex flex-col justify-between p-6 sm:p-12 lg:p-16">

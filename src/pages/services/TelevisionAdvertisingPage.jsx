@@ -37,9 +37,8 @@ export const TelevisionAdvertisingPage = () => {
                   initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65 }}
-                  className={`block font-extrabold text-4xl sm:text-6xl xl:text-7xl text-purewhite ${
-                    isArabic ? 'font-arabic' : 'font-space'
-                  }`}
+                  className={`block font-extrabold text-4xl sm:text-6xl xl:text-7xl text-purewhite ${isArabic ? 'font-arabic' : 'font-space'
+                    }`}
                 >
                   {copy.headlineLine1}
                 </motion.span>
@@ -47,9 +46,8 @@ export const TelevisionAdvertisingPage = () => {
                   initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.65, delay: 0.08 }}
-                  className={`block font-extrabold text-4xl sm:text-6xl xl:text-7xl text-ivory/80 ${
-                    isArabic ? 'font-arabic' : 'font-space'
-                  }`}
+                  className={`block font-extrabold text-4xl sm:text-6xl xl:text-7xl text-ivory/80 ${isArabic ? 'font-arabic' : 'font-space'
+                    }`}
                 >
                   {copy.headlineLine2}
                 </motion.span>
@@ -57,9 +55,8 @@ export const TelevisionAdvertisingPage = () => {
                   initial={reducedMotion ? false : { opacity: 0, y: 18 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.75, delay: 0.16 }}
-                  className={`block italic font-semibold text-5xl sm:text-7xl xl:text-[5.25rem] text-signature-red pt-1 ${
-                    isArabic ? 'font-arabic-serif' : 'font-cormorant'
-                  }`}
+                  className={`block italic font-semibold text-5xl sm:text-7xl xl:text-[5.25rem] text-signature-red pt-1 ${isArabic ? 'font-arabic-serif' : 'font-cormorant'
+                    }`}
                 >
                   {copy.headlineLine3}
                 </motion.span>
@@ -107,7 +104,7 @@ export const TelevisionAdvertisingPage = () => {
       </section>
 
       {/* 2. BROADCAST PROGRAMME RUN-SHEET OFFERINGS (LIGHT IVORY CONTRAST) */}
-      <section className="w-full bg-ivory text-obsidian pt-8 sm:pt-12 pb-8 sm:pb-10 border-b border-obsidian/15 selection:bg-signature-red selection:text-purewhite">
+      <section className="w-full bg-ivory text-obsidian pt-8 sm:pt-12 pb-4 sm:pb-6 border-b border-obsidian/15 selection:bg-signature-red selection:text-purewhite">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-4 lg:sticky lg:top-28">
@@ -118,9 +115,8 @@ export const TelevisionAdvertisingPage = () => {
                 </span>
               </div>
               <h2
-                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.95] text-obsidian ${
-                  isArabic ? 'font-arabic' : 'font-space'
-                }`}
+                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.95] text-obsidian ${isArabic ? 'font-arabic' : 'font-space'
+                  }`}
               >
                 {copy.offeringsTitle}
               </h2>
@@ -141,9 +137,8 @@ export const TelevisionAdvertisingPage = () => {
                       {item.num}
                     </span>
                     <h3
-                      className={`text-lg sm:text-xl font-bold uppercase tracking-tight text-obsidian group-hover:text-signature-red transition-colors ${
-                        isArabic ? 'font-arabic' : 'font-space'
-                      }`}
+                      className={`text-lg sm:text-xl font-bold uppercase tracking-tight text-obsidian group-hover:text-signature-red transition-colors ${isArabic ? 'font-arabic' : 'font-space'
+                        }`}
                     >
                       {item.title}
                     </h3>
@@ -159,10 +154,10 @@ export const TelevisionAdvertisingPage = () => {
       </section>
 
       {/* 3. DISTINCTIVE KAY2 TV TELEVISION PARTNERSHIP SHOWCASE */}
-      <section className="relative w-full bg-obsidian text-purewhite pt-8 sm:pt-12 pb-8 sm:pb-10 border-b border-charcoal">
+      <section className="relative w-full bg-obsidian text-purewhite pt-4 sm:pt-6 pb-4 sm:pb-6 border-b border-charcoal">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-6">
+          <div className="max-w-4xl">
+            <div className="space-y-6">
               <div className="inline-flex items-center gap-2.5">
                 <span className="w-6 h-[1.5px] bg-signature-red" />
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.26em] text-signature-red">
@@ -172,16 +167,14 @@ export const TelevisionAdvertisingPage = () => {
 
               <h2 className="uppercase tracking-tight leading-[0.92]">
                 <span
-                  className={`block font-bold text-3xl sm:text-5xl text-purewhite ${
-                    isArabic ? 'font-arabic' : 'font-space'
-                  }`}
+                  className={`block font-bold text-3xl sm:text-5xl text-purewhite ${isArabic ? 'font-arabic' : 'font-space'
+                    }`}
                 >
                   {copy.partnerHeading}
                 </span>
                 <span
-                  className={`block italic font-semibold text-4xl sm:text-6xl text-signature-red pt-1 ${
-                    isArabic ? 'font-arabic-serif' : 'font-cormorant'
-                  }`}
+                  className={`block italic font-semibold text-4xl sm:text-6xl text-signature-red pt-1 ${isArabic ? 'font-arabic-serif' : 'font-cormorant'
+                    }`}
                 >
                   {copy.partnerHighlight}
                 </span>
@@ -203,33 +196,6 @@ export const TelevisionAdvertisingPage = () => {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            {/* Paired Broadcast Studio & Master Gallery Visuals */}
-            <div className="lg:col-span-6 space-y-5">
-              {copy.partnerImages.map((img, i) => (
-                <motion.figure
-                  key={img.caption}
-                  initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.6, delay: i * 0.1 }}
-                  className="bg-charcoal-dark border border-charcoal overflow-hidden"
-                >
-                  <div className="aspect-[16/9] overflow-hidden">
-                    <img
-                      src={img.src}
-                      alt={img.alt}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
-                  <figcaption className="px-4 py-2.5 border-t border-charcoal flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/65">
-                    <span>{img.caption}</span>
-                    <span className="text-signature-red">KAY2 TV</span>
-                  </figcaption>
-                </motion.figure>
-              ))}
             </div>
           </div>
         </div>

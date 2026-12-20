@@ -2,8 +2,10 @@ import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import SeoManager from './components/SeoManager';
+import FloatingActions from './components/FloatingActions';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
+import ServicesPage from './pages/ServicesPage';
 import VideosPage from './pages/VideosPage';
 import ContactPage from './pages/ContactPage';
 import VideoProductionPage from './pages/services/VideoProductionPage';
@@ -30,10 +32,11 @@ export const App = () => {
       <BrowserRouter>
         <SeoManager />
         <ScrollToTop />
+        <FloatingActions />
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/services" element={<Navigate to="/services/video-production" replace />} />
+          <Route path="/services" element={<ServicesPage />} />
           <Route path="/services/video-production" element={<VideoProductionPage />} />
           <Route path="/services/television-advertising" element={<TelevisionAdvertisingPage />} />
           <Route path="/services/digital-marketing" element={<DigitalMarketingPage />} />

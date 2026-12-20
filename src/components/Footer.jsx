@@ -46,8 +46,14 @@ export const Footer = () => {
             <p className="font-inter text-xs text-ivory/60 leading-relaxed max-w-sm pt-2">
               End-to-end media and event solutions that bring ideas, people and audiences together across live broadcasting, television production, and experiential stagecraft.
             </p>
-            <div className="text-[11px] font-mono text-ivory/40">
-              {t.footer.registered}
+            <div className="text-[11px] font-mono text-ivory/40 flex flex-wrap items-center gap-4">
+              <span>{t.footer.registered}</span>
+              <a
+                href="tel:+971504611230"
+                className="text-ivory/75 hover:text-signature-red transition-colors"
+              >
+                050 461 1230
+              </a>
             </div>
           </div>
 
@@ -92,16 +98,6 @@ export const Footer = () => {
                   </a>
                 );
               })}
-            </div>
-
-            <div className="pt-2">
-              <button
-                onClick={toggleLanguage}
-                className="inline-flex items-center space-x-2 rtl:space-x-reverse text-xs font-space uppercase tracking-wider text-ivory/80 hover:text-purewhite border border-charcoal px-3 py-1.5 rounded"
-              >
-                <Globe className="w-3.5 h-3.5 text-signature-red" />
-                <span>{t.nav.languageToggle}</span>
-              </button>
             </div>
           </div>
 

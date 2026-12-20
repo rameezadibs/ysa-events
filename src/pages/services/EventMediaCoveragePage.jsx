@@ -47,9 +47,8 @@ export const EventMediaCoveragePage = () => {
                 initial={reducedMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65 }}
-                className={`block font-extrabold text-4xl sm:text-6xl lg:text-8xl text-purewhite ${
-                  isArabic ? 'font-arabic' : 'font-space'
-                }`}
+                className={`block font-extrabold text-4xl sm:text-6xl lg:text-8xl text-purewhite ${isArabic ? 'font-arabic' : 'font-space'
+                  }`}
               >
                 {copy.headlineLine1}
               </motion.span>
@@ -57,9 +56,8 @@ export const EventMediaCoveragePage = () => {
                 initial={reducedMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.08 }}
-                className={`block font-extrabold text-4xl sm:text-6xl lg:text-8xl text-ivory/85 ${
-                  isArabic ? 'font-arabic' : 'font-space'
-                }`}
+                className={`block font-extrabold text-4xl sm:text-6xl lg:text-8xl text-ivory/85 ${isArabic ? 'font-arabic' : 'font-space'
+                  }`}
               >
                 {copy.headlineLine2}
               </motion.span>
@@ -67,9 +65,8 @@ export const EventMediaCoveragePage = () => {
                 initial={reducedMotion ? false : { opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.75, delay: 0.16 }}
-                className={`block italic font-semibold text-5xl sm:text-7xl lg:text-[6.2rem] text-signature-red pt-1 ${
-                  isArabic ? 'font-arabic-serif' : 'font-cormorant'
-                }`}
+                className={`block italic font-semibold text-5xl sm:text-7xl lg:text-[6.2rem] text-signature-red pt-1 ${isArabic ? 'font-arabic-serif' : 'font-cormorant'
+                  }`}
               >
                 {copy.headlineLine3}
               </motion.span>
@@ -104,9 +101,8 @@ export const EventMediaCoveragePage = () => {
                 </span>
               </div>
               <h2
-                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.94] text-obsidian ${
-                  isArabic ? 'font-arabic' : 'font-space'
-                }`}
+                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.94] text-obsidian ${isArabic ? 'font-arabic' : 'font-space'
+                  }`}
               >
                 {copy.offeringsTitle}
               </h2>
@@ -127,9 +123,8 @@ export const EventMediaCoveragePage = () => {
                       {item.id}
                     </span>
                     <h3
-                      className={`text-xl sm:text-2xl font-bold uppercase tracking-tight text-obsidian group-hover:text-signature-red transition-colors ${
-                        isArabic ? 'font-arabic' : 'font-space'
-                      }`}
+                      className={`text-xl sm:text-2xl font-bold uppercase tracking-tight text-obsidian group-hover:text-signature-red transition-colors ${isArabic ? 'font-arabic' : 'font-space'
+                        }`}
                     >
                       {item.name}
                     </h3>
@@ -153,9 +148,8 @@ export const EventMediaCoveragePage = () => {
                 {copy.documentaryEyebrow}
               </span>
               <h2
-                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.95] text-purewhite ${
-                  isArabic ? 'font-arabic' : 'font-space'
-                }`}
+                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.95] text-purewhite ${isArabic ? 'font-arabic' : 'font-space'
+                  }`}
               >
                 {copy.documentaryTitle}
               </h2>

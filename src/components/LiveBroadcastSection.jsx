@@ -8,7 +8,7 @@ export const LiveBroadcastSection = ({ onPlayVideo }) => {
   const { t, lang } = useLanguage();
 
   return (
-    <section className="relative w-full bg-obsidian text-purewhite py-14 sm:py-20 overflow-hidden border-t border-charcoal selection:bg-signature-red selection:text-purewhite">
+    <section className="relative w-full bg-obsidian text-purewhite pt-6 sm:pt-8 pb-10 sm:pb-14 overflow-hidden border-t border-charcoal selection:bg-signature-red selection:text-purewhite">
       {/* Subtle Atmospheric Red Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-signature-red/[0.06] rounded-full blur-[120px] pointer-events-none" />
 
@@ -22,7 +22,7 @@ export const LiveBroadcastSection = ({ onPlayVideo }) => {
               <span>03 // {t.live.latestVideos}</span>
             </div>
             <h2 className="font-space text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-purewhite">
-              {lang === 'ar' ? 'فيديوهات مميزة' : 'Featured Videos'}
+              {lang === 'ar' ? 'برامج مميزة' : 'Featured Programs'}
             </h2>
           </div>
 
@@ -32,9 +32,9 @@ export const LiveBroadcastSection = ({ onPlayVideo }) => {
           </div>
         </div>
 
-        {/* Well-Organized 3-Column Video Showcase Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {kay2TvVideos.map((video, index) => (
+        {/* 2x2 Video Showcase Grid (First 4 Featured Programs) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {kay2TvVideos.slice(0, 4).map((video, index) => (
             <motion.article
               key={video.id}
               initial={{ opacity: 0, y: 20 }}

@@ -131,7 +131,7 @@ export const VideoProductionPage = () => {
       </section>
 
       {/* 3. FILM-INSPIRED SHOT LIST SEQUENCE (8 OFFERINGS) */}
-      <section className="w-full bg-obsidian text-purewhite pt-8 sm:pt-12 pb-8 sm:pb-12 border-b border-charcoal">
+      <section className="w-full bg-obsidian text-purewhite pt-8 sm:pt-12 pb-12 sm:pb-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-charcoal pb-6">
             <div>
@@ -191,69 +191,7 @@ export const VideoProductionPage = () => {
         </div>
       </section>
 
-      {/* 4. BEHIND-THE-SCENES CONTACT SHEET SHOWCASE */}
-      <section className="w-full bg-charcoal-dark text-purewhite pt-8 sm:pt-12 pb-14 sm:pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 mb-12 items-end">
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2.5 mb-3">
-                <span className="w-6 h-[1.5px] bg-signature-red" />
-                <span className="font-mono text-xs font-bold uppercase tracking-[0.26em] text-signature-red">
-                  {copy.btsEyebrow}
-                </span>
-              </div>
-              <h2
-                className={`text-3xl sm:text-5xl font-bold uppercase tracking-tight leading-[0.95] text-purewhite ${
-                  isArabic ? 'font-arabic' : 'font-space'
-                }`}
-              >
-                {copy.btsTitle}
-              </h2>
-            </div>
-
-            <p className="lg:col-span-6 font-inter text-sm sm:text-base text-ivory/75 leading-relaxed">
-              {copy.btsBody}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-            {copy.btsFrames.map((frame, i) => {
-              const spanClass =
-                i === 0 ? 'md:col-span-6' : i === 1 ? 'md:col-span-3 md:mt-8' : 'md:col-span-3';
-              const aspectClass =
-                i === 0 ? 'aspect-[16/10]' : i === 1 ? 'aspect-[4/3]' : 'aspect-[4/4]';
-
-              return (
-                <motion.figure
-                  key={frame.tag}
-                  initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.6, delay: i * 0.08 }}
-                  className={`group ${spanClass}`}
-                >
-                  <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-widest text-ivory/50 pb-2 border-b border-charcoal mb-3">
-                    <span className="text-signature-red font-bold">{frame.tag}</span>
-                  </div>
-                  <div className={`relative w-full ${aspectClass} overflow-hidden bg-obsidian border border-charcoal`}>
-                    <img
-                      src={frame.image}
-                      alt={frame.alt}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 contrast-[1.04]"
-                    />
-                  </div>
-                  <figcaption className="pt-3 font-inter text-xs text-ivory/70">
-                    {frame.caption}
-                  </figcaption>
-                </motion.figure>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. RELATED SERVICES & REQUIRED CTA */}
+      {/* 4. RELATED SERVICES & REQUIRED CTA */}
       <ServiceRelatedAndCTA relatedIds={['television-advertising', 'creative-content']} />
     </ServicePageShell>
   );
