@@ -102,7 +102,7 @@ export const Navbar = ({ onOpenLiveModal }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Left: Original YSA MEDIA Logo */}
           <div className="flex-shrink-0 flex items-center">
-            <YsaLogo size="md" isDark={true} />
+            <YsaLogo size="xl" isDark={true} />
           </div>
 
           {/* Center: Desktop Navigation with Editorial Services Dropdown */}
@@ -157,7 +157,7 @@ export const Navbar = ({ onOpenLiveModal }) => {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 8 }}
                     transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    className="absolute left-0 top-full pt-3 z-50 w-80"
+                    className="absolute left-0 top-full pt-3 z-50 w-96"
                   >
                     <div className="bg-ivory text-obsidian border border-obsidian/15 shadow-2xl p-2">
                       <div className="grid grid-cols-1 divide-y divide-obsidian/15">
@@ -188,7 +188,7 @@ export const Navbar = ({ onOpenLiveModal }) => {
                               </div>
 
                               <span
-                                className={`font-space text-xs font-bold uppercase tracking-tight leading-snug transition-colors ${
+                                className={`font-inter text-sm font-semibold normal-case tracking-normal leading-snug transition-colors ${
                                   activeItem
                                     ? 'text-signature-red'
                                     : 'text-obsidian group-hover:text-signature-red'

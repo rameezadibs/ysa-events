@@ -8,6 +8,7 @@ export const LiveBroadcastSection = ({ onPlayVideo }) => {
   const { t, lang } = useLanguage();
 
   return (
+    <>
     <section className="relative w-full bg-obsidian text-purewhite pt-6 sm:pt-8 pb-10 sm:pb-14 overflow-hidden border-t border-charcoal selection:bg-signature-red selection:text-purewhite">
       {/* Subtle Atmospheric Red Glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-signature-red/[0.06] rounded-full blur-[120px] pointer-events-none" />
@@ -32,9 +33,9 @@ export const LiveBroadcastSection = ({ onPlayVideo }) => {
           </div>
         </div>
 
-        {/* 2x2 Video Showcase Grid (First 4 Featured Programs) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {kay2TvVideos.slice(0, 4).map((video, index) => (
+        {/* Featured Program (Only 1) */}
+        <div className="max-w-3xl">
+          {kay2TvVideos.slice(0, 1).map((video, index) => (
             <motion.article
               key={video.id}
               initial={{ opacity: 0, y: 20 }}
@@ -88,6 +89,61 @@ export const LiveBroadcastSection = ({ onPlayVideo }) => {
 
       </div>
     </section>
+
+    {/* Separate Section: More Videos */}
+    <section className="relative w-full bg-charcoal-dark text-purewhite pt-10 pb-14 border-t border-charcoal selection:bg-signature-red selection:text-purewhite">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="border-b border-charcoal pb-4 mb-8 flex items-center justify-between">
+          <span className="font-mono text-xs uppercase tracking-[0.26em] text-signature-red font-semibold">
+            MORE BROADCASTS &amp; VIDEOS
+          </span>
+          <span className="font-mono text-[11px] text-ivory/50">
+            {kay2TvVideos.length - 1} VIDEOS
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {kay2TvVideos.slice(1).map((video) => (
+            <article
+              key={video.id}
+              onClick={() => onPlayVideo && onPlayVideo(video)}
+              className="group cursor-pointer flex flex-col bg-obsidian/70 border border-charcoal hover:border-signature-red/60 rounded-sm overflow-hidden transition-all duration-300 shadow-lg"
+            >
+              <div className="relative aspect-video w-full overflow-hidden bg-black">
+                <img
+                  src={video.thumbnail}
+                  alt={video.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-obsidian/40 group-hover:bg-obsidian/20 flex items-center justify-center transition-colors">
+                  <div className="w-10 h-10 rounded-full bg-signature-red/90 group-hover:bg-signature-red text-purewhite flex items-center justify-center shadow-red-glow transition-transform group-hover:scale-110">
+                    <Play className="w-4 h-4 fill-current ml-0.5" />
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
+                <div>
+                  <div className="flex items-center justify-between text-[10px] font-mono text-ivory/50 mb-1.5">
+                    <span>{video.channel}</span>
+                    <span className="text-signature-red/80">{video.date}</span>
+                  </div>
+                  <h3 className="font-space text-sm font-bold text-purewhite leading-snug line-clamp-2 group-hover:text-signature-red transition-colors">
+                    {video.title}
+                  </h3>
+                </div>
+                <div className="pt-2.5 border-t border-charcoal/80 flex items-center justify-between text-[10px] font-space font-semibold uppercase tracking-wider text-ivory/70 group-hover:text-purewhite">
+                  <span>Watch Broadcast</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-signature-red" />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+    </>
   );
 };
 
